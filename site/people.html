@@ -15,6 +15,12 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -24,8 +30,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=2c817d32">
-  <script defer src="assets/main.js?v=2c817d32"></script>
+  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
+  <script defer src="assets/main.js?v=12ba557f"></script>
 </head>
 <body class="page-people">
   <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +63,7 @@
 
   <main id="main">
     <section class="page-head band-b">
+      <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
       <div class="container">
         <div>
           <p class="eyebrow">Our group</p>
@@ -66,10 +73,10 @@
     </section>
     <div class="container page-body">
 <article class="person" id="icaro-simon">
-  <img class="person-photo" src="assets/people/icaro-simon.jpg" alt="Portrait of Icaro Ariel Simon" loading="lazy">
+  <img class="person-photo" src="assets/people/icaro-simon.jpg" alt="Portrait of Icaro A. Simon" loading="lazy">
   <div class="person-bio">
     <p class="eyebrow">Principal Investigator</p>
-    <h2>Icaro Ariel Simon</h2>
+    <h2>Icaro A. Simon</h2>
     <p>Icaro is a computational pharmacologist with a PhD in Pharmaceutical Sciences from the University of Copenhagen and an MSc in Chemistry from UFRGS, Brazil. His experience spans an industrial PhD at SARomics Biostructures and postdoctoral research at Vrije Universiteit Amsterdam and the University of Copenhagen. He combines receptor pharmacology, molecular simulations, free-energy calculations, and open-source tool development.</p>
     <p class="person-links">
 <a class="link-arrow" href="https://github.com/IcaroSimon">GitHub</a>    </p>
@@ -83,7 +90,7 @@
 <article class="person" id="pablo-baceiredo-macho">
   <img class="person-photo" src="assets/people/pablo-baceiredo-macho.jpg" alt="Portrait of Pablo Baceiredo Macho" loading="lazy">
   <div class="person-bio">
-    <p class="eyebrow">PhD Student</p>
+    <p class="eyebrow">PhD Fellow</p>
     <h2>Pablo Baceiredo Macho</h2>
     <p>Pablo has a background in biochemistry from the Autonomous University of Madrid and training in bioinformatics and computational biology at the University of Copenhagen, supported by a “la Caixa” Foundation fellowship. His experience combines experimental neuroscience with computational structural biology, Python-based analysis, molecular dynamics, and machine learning.</p>
   </div>

@@ -14,7 +14,7 @@ Denmark
 ## Email
 
 Group: [mdcubed.ucph@gmail.com](mailto:mdcubed.ucph@gmail.com)  
-Icaro Ariel Simon (PI): [icaro.a.simon@gmail.com](mailto:icaro.a.simon@gmail.com)
+Icaro A. Simon (PI): [icaro.a.simon@gmail.com](mailto:icaro.a.simon@gmail.com)
 
 ## Code and resources
 

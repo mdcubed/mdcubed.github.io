@@ -112,6 +112,15 @@ for item in news:
     item["date_text"] = f"{date.day} {date:%B %Y}" if date else ""
 news.sort(key=lambda item: item["date"] or datetime.date.min, reverse=True)
 
+# Home-page movie: per-frame interaction data written by scripts/render_pocket_movie.py.
+# It is placed in the page itself, so the movie's read-out needs no extra request.
+movie = pages["home"].get("movie")
+if movie:
+    data_file = ROOT / "assets" / movie["name"] / f"{movie['name']}.json"
+    movie["data"] = Markup(data_file.read_text(encoding="utf-8").replace("</", "<\\/")) if data_file.exists() else None
+    for key in ("title", "caption"):
+        movie[f"{key}_html"] = Markup(markdown.markdown(movie.get(key, ""), extensions=["smarty"])[3:-4])
+
 
 # -------------------------------------------------------------------- building
 
@@ -129,6 +138,10 @@ def build():
     # new page with an old, cached stylesheet.
     version = hashlib.md5(b"".join((ROOT / "assets" / name).read_bytes()
                                    for name in ("style.css", "main.js"))).hexdigest()[:8]
+    # The movie files get their own version, so a re-render replaces cached copies.
+    if movie:
+        movie["version"] = hashlib.md5(b"".join(
+            p.read_bytes() for p in sorted((ROOT / "assets" / movie["name"]).glob("*")))).hexdigest()[:8]
     shared = dict(version=version, site=site, themes=themes, people=people, news=news,
                   publications=publications,
                   articles=by_year("article"), preprints=by_year("preprint"))

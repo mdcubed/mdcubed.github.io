@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-switch" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- azobenzene: light switches it from trans to cis -->
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 32 47.86 40V56L34 64 20.14 56V40Z"/>
+    <circle cx="34" cy="48" r="8" stroke-width="2.2"/>
+    <path d="M47.86 56 59.98 49 72.1 56M64.4 46.94 71.68 51.14"/>
+    <g class="art-rotor">
+      <path d="M72.1 56 84.22 49M98.08 25 111.94 33V49L98.08 57 84.22 49V33Z"/>
+      <circle cx="98.08" cy="41" r="8" stroke-width="2.2"/>
+    </g>
+  </g>
+  <circle class="art-hl" cx="59.98" cy="49" r="3.4"/>
+  <circle class="art-hl" cx="72.1" cy="56" r="3.4"/>
+  <g class="art-photon">
+    <path class="art-hl-line" d="M64 2q4 4 0 8t0 8 0 8" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="art-hl" d="M58.5 27H69.5L64 36Z"/>
+    <text class="art-label" x="74" y="16">hν</text>
+  </g>
+</svg>

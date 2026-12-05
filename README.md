@@ -106,6 +106,27 @@ Recurring elements: the cream→bronze ramp strip at the top of every page, the
 eyebrow (short gold rule plus uppercase label), cards with a gold top border, a
 gold left rule for notes, and one fully outlined gold box for the contact prompt.
 
+### Motion and the binding-pocket movie
+
+- **Movie (home page).** `assets/pocket/` holds a molecular-dynamics movie of
+  anhalidine in the 5-HT7 receptor, rendered from the original PyMOL session by
+  `scripts/render_pocket_movie.py` (instructions at the top of that file). Only
+  carbons, ribbons and background are recoloured to the palette; the other atoms
+  keep their element colours. There is one render per theme: the light one is on
+  white and blended into the page, and the dark one has a transparent background
+  (VP9 WebM, plus HEVC `.mov` for Safari). `pocket.json` holds the simulation
+  time, the Asp162 salt-bridge distance and the pocket residues within 4 Å of the
+  ligand for every frame; the page shows them under the movie, and the time line
+  can be dragged. Title and caption are in `content/home.md` (`movie:`); without
+  the movie files the page falls back to `image`.
+- **Research illustrations.** `templates/illustrations/<theme>.svg`, named after the
+  file in `content/research/`. Line drawings in the accent colour; the parts with
+  `art-*` classes are animated in `assets/style.css`. A theme without a file just
+  has no drawing.
+- **Particles and reveals.** The drifting particles in the page headers and the
+  fade-in of sections are in `assets/main.js`. Everything stops for visitors who
+  ask their system for reduced motion.
+
 ### Logo
 
 `assets/logo/` holds the cube mark recoloured to the palette:

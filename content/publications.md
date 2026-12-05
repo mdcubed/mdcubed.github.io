@@ -2,7 +2,7 @@
 title: Publications
 label: Research output
 heading: Publications
-lead: Publications by Icaro Ariel Simon, including work completed before the formation of MD³.
+lead: Publications by Icaro A. Simon, including work completed before the formation of MD³.
 
 # The list itself is in content/publications.yml.
 # Authors written exactly like this are emphasised in the list.

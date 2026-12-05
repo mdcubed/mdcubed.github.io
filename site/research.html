@@ -15,6 +15,12 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -24,8 +30,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=2c817d32">
-  <script defer src="assets/main.js?v=2c817d32"></script>
+  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
+  <script defer src="assets/main.js?v=12ba557f"></script>
 </head>
 <body class="page-research">
   <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +63,7 @@
 
   <main id="main">
     <section class="page-head band-a">
+      <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
       <div class="container page-head-split">
         <div>
           <p class="eyebrow">Our science</p>
@@ -72,9 +79,33 @@
   <a href="#mechanism-to-prediction"><span>01</span>Mechanism to prediction</a>
   <a href="#photoswitchable-ligand-design"><span>02</span>Photoswitchable ligand design</a>
   <a href="#allosteric-modulation"><span>03</span>Allosteric modulation</a>
+  <a href="#free-energy-perturbation"><span>04</span>Free energy perturbation</a>
 </nav>
 <article class="theme" id="mechanism-to-prediction">
-  <div class="theme-number" aria-hidden="true">01</div>
+  <div class="theme-aside">
+    <div class="theme-number" aria-hidden="true">01</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-predict" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- receptor dynamics (time traces) feed a prediction (points on the diagonal) -->
+  <defs><clipPath id="art-traces"><rect x="6" y="16" width="56" height="72" rx="6"/></clipPath></defs>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="16" width="56" height="72" rx="6" stroke-width="1.5" opacity=".4"/>
+    <g clip-path="url(#art-traces)" stroke-width="2.6">
+      <path class="art-flow art-flow-1" d="M-20 34 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-2 art-hl-line" d="M-20 52 q5 -9 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-3" d="M-20 70 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+    </g>
+    <path d="M70 52H88M82 46l6 6-6 6" stroke-width="3"/>
+    <path d="M98 12V88H154" stroke-width="1.5" opacity=".45"/>
+    <path d="M98 88 150 20" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>
+  </g>
+  <g fill="currentColor">
+    <circle class="art-dot" cx="108" cy="79" r="3.8"/>
+    <circle class="art-dot" cx="117" cy="60" r="3.8"/>
+    <circle class="art-dot art-hl" cx="127" cy="47" r="4.6"/>
+    <circle class="art-dot" cx="137" cy="40" r="3.8"/>
+    <circle class="art-dot" cx="146" cy="28" r="3.8"/>
+  </g>
+</svg>  </div>
   <div class="theme-body">
     <h2>Mechanism to prediction</h2>
     <p class="theme-summary">Connecting receptor dynamics to precision GPCR pharmacology. We combine molecular simulations and interpretable machine learning to investigate ligand selectivity, signaling bias, and the effects of genetic variants and receptor isoforms.</p>
@@ -87,7 +118,27 @@
   </div>
 </article>
 <article class="theme" id="photoswitchable-ligand-design">
-  <div class="theme-number" aria-hidden="true">02</div>
+  <div class="theme-aside">
+    <div class="theme-number" aria-hidden="true">02</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-switch" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- azobenzene: light switches it from trans to cis -->
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 32 47.86 40V56L34 64 20.14 56V40Z"/>
+    <circle cx="34" cy="48" r="8" stroke-width="2.2"/>
+    <path d="M47.86 56 59.98 49 72.1 56M64.4 46.94 71.68 51.14"/>
+    <g class="art-rotor">
+      <path d="M72.1 56 84.22 49M98.08 25 111.94 33V49L98.08 57 84.22 49V33Z"/>
+      <circle cx="98.08" cy="41" r="8" stroke-width="2.2"/>
+    </g>
+  </g>
+  <circle class="art-hl" cx="59.98" cy="49" r="3.4"/>
+  <circle class="art-hl" cx="72.1" cy="56" r="3.4"/>
+  <g class="art-photon">
+    <path class="art-hl-line" d="M64 2q4 4 0 8t0 8 0 8" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="art-hl" d="M58.5 27H69.5L64 36Z"/>
+    <text class="art-label" x="74" y="16">hν</text>
+  </g>
+</svg>  </div>
   <div class="theme-body">
     <h2>Photoswitchable ligand design</h2>
     <p class="theme-summary">Toward predictive design of light-controlled ligands. We aim to combine molecular modeling, machine learning, and free-energy methods in a platform for photoswitchable ligand design.</p>
@@ -100,12 +151,55 @@
   </div>
 </article>
 <article class="theme" id="allosteric-modulation">
-  <div class="theme-number" aria-hidden="true">03</div>
+  <div class="theme-aside">
+    <div class="theme-number" aria-hidden="true">03</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-allo" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- a receptor with an orthosteric site (top) and an allosteric site (side):
+       the modulator binds, then the ligand -->
+  <path d="M4 38H46M114 38H156M4 82H46M114 82H156" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" opacity=".5"/>
+  <path d="M58 24H69A11 11 0 0 0 91 24H102Q114 24 114 36V52L104 62 114 72V84Q114 96 102 96H58Q46 96 46 84V36Q46 24 58 24Z"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <circle class="art-ligand art-hl" cx="80" cy="5" r="9"/>
+  <path class="art-modulator" d="M134 62 144 52.5V71.5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <path class="art-signal" d="M64 104q16 8 32 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>  </div>
   <div class="theme-body">
     <h2>Allosteric modulation</h2>
     <p class="theme-summary">Exploring positive and negative allosteric modulators (PAMs and NAMs) of GPCRs and neurotrophin receptors to guide selective control of cellular signaling.</p>
     <div class="prose"><p>We investigate how positive and negative allosteric modulators (PAMs and NAMs) can enhance or reduce receptor responses. Our interests span G protein-coupled receptors (GPCRs) and neurotrophin receptors, with a focus on understanding selectivity and the modulation of neuronal signaling.</p>
 <p>By combining molecular modeling and simulations with experimental collaborations, we aim to understand modulator action and guide the discovery of new compounds. This work explores opportunities to regulate neurotrophin signaling and neuronal plasticity, with potential relevance to brain disorders.</p></div>
+  </div>
+</article>
+<article class="theme" id="free-energy-perturbation">
+  <div class="theme-aside">
+    <div class="theme-number" aria-hidden="true">04</div>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-fep" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- overlapping λ windows; as λ goes from 0 to 1 a substituent grows on the ring -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 92H154" stroke-width="1.5" opacity=".45"/>
+    <g stroke-width="2.2" opacity=".8">
+    <path class="art-trace" pathLength="1" d="M-4 92C10 92 12 54 20 54S30 92 44 92"/>
+    <path class="art-trace" pathLength="1" d="M18 92C32 92 34 54 42 54S52 92 66 92"/>
+    <path class="art-trace" pathLength="1" d="M40 92C54 92 56 54 64 54S74 92 88 92"/>
+    <path class="art-trace" pathLength="1" d="M62 92C76 92 78 54 86 54S96 92 110 92"/>
+    <path class="art-trace" pathLength="1" d="M84 92C98 92 100 54 108 54S118 92 132 92"/>
+    <path class="art-trace" pathLength="1" d="M106 92C120 92 122 54 130 54S140 92 154 92"/>
+    </g>
+    <path d="M62 13 71.53 18.5V29.5L62 35 52.47 29.5V18.5Z" stroke-width="3"/>
+    <circle cx="62" cy="24" r="5" stroke-width="2"/>
+    <path d="M71.53 18.5 81 13" stroke-width="3"/>
+  </g>
+  <circle class="art-grow art-hl" cx="87" cy="9.5" r="6.5"/>
+  <circle class="art-slide art-hl" cx="20" cy="92" r="4.5"/>
+  <text class="art-label" x="148" y="104">λ</text>
+</svg>  </div>
+  <div class="theme-body">
+    <h2>Free energy perturbation</h2>
+    <p class="theme-summary">Making binding free energy calculations accessible, efficient and accurate. We develop Q-FEP, an open-source suite for relative and absolute binding free energies and protein mutation scans that runs on standard CPU clusters.</p>
+    <div class="prose"><p>Free energy perturbation (FEP) calculates how a change to a molecule, such as a new substituent on a ligand or a mutation in the protein, shifts binding or stability. The system is transformed alchemically, in small λ steps, from one state into the other, and the free energy difference is collected along the way.</p>
+<p>We develop <strong>Q-FEP</strong>, the University of Copenhagen version of the Q engine and its published, benchmarked protocols. QligFEP computes relative binding free energies (ΔΔG) across ligand series, QresFEP the effect of point mutations on folding stability or ligand binding, and Q-ABFE absolute binding free energies. Only the binding site and a sphere of water are simulated, so each λ window runs on a single CPU core. A browser-based GUI sets up runs and shows the results, and every step can be reproduced from the command line.</p>
+<p>These calculations connect our mechanistic work to prediction: they test binding hypotheses from simulations, rank compounds before synthesis, and estimate how receptor variants change ligand binding.</p>
+<p><a href="https://mdcubed.github.io/Q/">Q-FEP documentation and tutorials</a> · <a href="https://github.com/mdcubed/Q">Code on GitHub</a></p></div>
   </div>
 </article>
 <div class="theme theme-closing">

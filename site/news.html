@@ -15,6 +15,12 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -24,8 +30,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=2c817d32">
-  <script defer src="assets/main.js?v=2c817d32"></script>
+  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
+  <script defer src="assets/main.js?v=12ba557f"></script>
 </head>
 <body class="page-news">
   <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +63,7 @@
 
   <main id="main">
     <section class="page-head band-b">
+      <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
       <div class="container">
         <div>
           <p class="eyebrow">From the group</p>
@@ -66,22 +73,33 @@
     </section>
     <div class="container page-body">
 <div class="news-list">
-  <article class="news-item" id="2026-11-11-ucph-qligfep-qresfep">
+  <article class="news-item" id="2026-12-05-q-fep">
+    <p class="news-date">5 December 2026</p>
+    <div>
+      <h2>Q-FEP: the ultimate free energy perturbation engine</h2>
+      <div class="prose"><p>Our University of Copenhagen version of the Q free-energy workflows is now <strong>Q-FEP</strong>, an open-source suite for alchemical free energies, from setup to analysis. It brings together QligFEP for relative binding free energies across ligand series, QresFEP for the effect of point mutations (now with Amber14sb as well as OPLS-AA/M), the new Q-ABFE for absolute binding and hydration free energies, and a browser-based GUI. Only the binding site and a sphere of water are simulated, so each λ window runs on a single CPU core of a standard cluster.</p>
+<p>The whole codebase is already open under GPL-3.0. The tagged beta release is postponed while we validate major speed, accuracy and engine upgrades, including SIMD kernels, GCMC water sampling, nonlinear replica exchange and membrane-aware Poisson–Boltzmann corrections. The engine is now up to 10.9× faster than the original.</p>
+<p>Documentation, tutorials and status: <a href="https://mdcubed.github.io/Q/">mdcubed.github.io/Q</a> · Code: <a href="https://github.com/mdcubed/Q">github.com/mdcubed/Q</a></p></div>
+    </div>
+  </article>
+  <article class="news-item" id="2026-11-11-pharma-innovation-challenge-award">
     <p class="news-date">11 November 2026</p>
     <div>
-      <h2>A UCPH version of QligFEP and QresFEP</h2>
-      <div class="prose"><p>We are developing our own customized version of the Q free-energy workflows <strong>QligFEP</strong> and <strong>QresFEP</strong> at the University of Copenhagen, now with physics adjustments and support for the Amber14sb force field in QresFEP, matching QligFEP.</p>
-<p>The code is open: <a href="https://github.com/mdcubed/Q">github.com/mdcubed/Q</a>.</p></div>
+      <h2>Icaro A. Simon wins the Pharma Innovation Challenge Award</h2>
+      <div class="prose"><p>Icaro A. Simon received the 2026 Pharma Innovation Challenge Award (25,000 DKK) for his pitch “From receptor motion to molecular innovation: targeting a hidden pocket in the GLP-1 receptor to fine-tune anti-obesity drug response”.</p>
+<p>Medicines such as Ozempic and Mounjaro have transformed the treatment of type 2 diabetes and obesity by activating the GLP-1 receptor, but we still have limited control over the signals the receptor sends. In our simulations, a small pocket opens as the receptor moves. The idea is to find molecules that fit this pocket and fine-tune how the receptor responds, helping the body’s own GLP-1 work more effectively or complementing existing medicines. The prize funds the first step: testing the most promising molecules in the lab.</p>
+<p>The Pharma Innovation Challenge is hosted each year by the Department of Pharmacy and the Department of Drug Design and Pharmacology at the University of Copenhagen. Thank you to this year’s organisers, Andrea Heinz, Jane Knöchel, Mingshi Yang and Stefan Vogel, and to the assessment panel, Sven Frokjaer, Telma Lança and Jakob Staun Pallesen.</p>
+<p><img alt="Icaro A. Simon holding the Pharma Innovation Challenge 2026 award certificate and a bouquet of flowers" src="assets/news/pharma-innovation-challenge-2026.jpg" /></p></div>
     </div>
   </article>
   <article class="news-item" id="2026-10-30-isbuc-poster-awards">
     <p class="news-date">30 October 2026</p>
     <div>
       <h2>Two poster awards at the ISBUC annual meeting</h2>
-      <div class="prose"><p>Icaro Ariel Simon and Pablo Baceiredo Macho each received a 2026 Junior ISBUC Poster Award at the annual meeting of ISBUC, the Integrative Structural Biology cluster at the University of Copenhagen.</p>
+      <div class="prose"><p>Icaro A. Simon and Pablo Baceiredo Macho each received a 2026 Junior ISBUC Poster Award at the annual meeting of ISBUC, the Integrative Structural Biology cluster at the University of Copenhagen.</p>
 <p>Icaro presented the work on the hydrophobic tunnel of the 5-HT2A receptor, now published in the <a href="https://doi.org/10.1021/acs.jmedchem.6c01973">Journal of Medicinal Chemistry</a>. Pablo presented his project on dopamine receptor signaling.</p>
 <p>Thank you to our collaborators on both projects, and to the ISBUC organisers and judges.</p>
-<p><img alt="Pablo Baceiredo Macho and Icaro Ariel Simon holding their 2026 Junior ISBUC Poster Award certificates in front of a poster" src="assets/news/isbuc-poster-awards-2026.jpg" /></p></div>
+<p><img alt="Pablo Baceiredo Macho and Icaro A. Simon holding their 2026 Junior ISBUC Poster Award certificates in front of a poster" src="assets/news/isbuc-poster-awards-2026.jpg" /></p></div>
     </div>
   </article>
   <article class="news-item" id="2026-10-29-julien-thesis-defence">
@@ -96,7 +114,7 @@
     <p class="news-date">15 October 2026</p>
     <div>
       <h2>Pablo starts his PhD</h2>
-      <div class="prose"><p>Pablo Baceiredo Macho, until now a research assistant in the group, started as a PhD student on 15 October. His project connects molecular dynamics simulations with machine learning to predict ligand- and variant-specific GPCR signaling.</p></div>
+      <div class="prose"><p>Pablo Baceiredo Macho, until now a research assistant in the group, started as a PhD fellow on 15 October. His project connects molecular dynamics simulations with machine learning to predict ligand- and variant-specific GPCR signaling.</p></div>
     </div>
   </article>
 </div>

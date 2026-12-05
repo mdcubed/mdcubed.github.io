@@ -15,7 +15,10 @@
 </nav>
 {% for theme in themes %}
 <article class="theme" id="{{ theme.slug }}">
-  <div class="theme-number" aria-hidden="true">{{ '%02d' % loop.index }}</div>
+  <div class="theme-aside">
+    <div class="theme-number" aria-hidden="true">{{ '%02d' % loop.index }}</div>
+    {% include "illustrations/" ~ theme.slug ~ ".svg" ignore missing %}
+  </div>
   <div class="theme-body">
     <h2>{{ theme.title }}</h2>
     <p class="theme-summary">{{ theme.summary }}</p>

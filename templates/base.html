@@ -15,6 +15,12 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -55,6 +61,7 @@
   <main id="main">
     {% block main %}
     <section class="page-head band-{{ 'b' if current in ['people', 'news', 'contact'] else 'a' }}">
+      <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
       <div class="container{% if page.image %} page-head-split{% endif %}">
         <div>
           <p class="eyebrow">{{ page.label or page.title }}</p>

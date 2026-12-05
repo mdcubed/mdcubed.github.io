@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-fep" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- overlapping λ windows; as λ goes from 0 to 1 a substituent grows on the ring -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 92H154" stroke-width="1.5" opacity=".45"/>
+    <g stroke-width="2.2" opacity=".8">
+    <path class="art-trace" pathLength="1" d="M-4 92C10 92 12 54 20 54S30 92 44 92"/>
+    <path class="art-trace" pathLength="1" d="M18 92C32 92 34 54 42 54S52 92 66 92"/>
+    <path class="art-trace" pathLength="1" d="M40 92C54 92 56 54 64 54S74 92 88 92"/>
+    <path class="art-trace" pathLength="1" d="M62 92C76 92 78 54 86 54S96 92 110 92"/>
+    <path class="art-trace" pathLength="1" d="M84 92C98 92 100 54 108 54S118 92 132 92"/>
+    <path class="art-trace" pathLength="1" d="M106 92C120 92 122 54 130 54S140 92 154 92"/>
+    </g>
+    <path d="M62 13 71.53 18.5V29.5L62 35 52.47 29.5V18.5Z" stroke-width="3"/>
+    <circle cx="62" cy="24" r="5" stroke-width="2"/>
+    <path d="M71.53 18.5 81 13" stroke-width="3"/>
+  </g>
+  <circle class="art-grow art-hl" cx="87" cy="9.5" r="6.5"/>
+  <circle class="art-slide art-hl" cx="20" cy="92" r="4.5"/>
+  <text class="art-label" x="148" y="104">λ</text>
+</svg>

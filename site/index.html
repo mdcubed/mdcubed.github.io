@@ -15,6 +15,12 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -24,8 +30,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=2c817d32">
-  <script defer src="assets/main.js?v=2c817d32"></script>
+  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
+  <script defer src="assets/main.js?v=12ba557f"></script>
 </head>
 <body class="page-home">
   <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +63,7 @@
 
   <main id="main">
 <section class="hero">
+  <canvas class="particles" data-particles aria-hidden="true"></canvas>
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow">MD³ Group — Computational Pharmacology</p>
@@ -64,11 +71,33 @@
       <p class="lead">We combine structure-based drug design, molecular simulations, and free-energy methods to understand molecular mechanisms and guide therapeutic discovery.</p>
       <div class="actions">
         <a class="button" href="research.html">Our research</a>
-        <a class="link-arrow" href="https://github.com/mdcubed">GitHub</a>
+        <a class="link-arrow" href="#tools">Our tools</a>
       </div>
     </div>
-    <figure class="hero-figure">
-      <img src="assets/receptor.webp" alt="Molecular rendering of a receptor with its transmembrane helices, a bound ligand, and highlighted residues" width="1100" height="1412">
+    <figure class="pocket" data-pocket>
+      <div class="pocket-stage">
+        <video class="pocket-video" muted loop playsinline preload="auto" width="1000" height="750"
+               poster="assets/pocket/pocket-light.webp?v=dc077c51" aria-label="Molecular dynamics movie of the ligand anhalidine moving in the binding pocket of the serotonin 5-HT7 receptor, held by a salt bridge to aspartate 162."
+               data-base="assets/pocket/pocket" data-version="dc077c51">
+          <source src="assets/pocket/pocket-light.webm?v=dc077c51" type="video/webm">
+          <source src="assets/pocket/pocket-light.mp4?v=dc077c51" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="pocket-panel">
+        <p class="pocket-title">Anhalidine in the 5-HT<sub>7</sub> receptor</p>
+        <div class="pocket-timeline">
+          <button class="pocket-play" type="button" hidden>Pause</button>
+          <div class="pocket-track">
+            <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="pocket-progress" aria-hidden="true"></div>
+            <input class="pocket-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Simulation time" hidden>
+          </div>
+          <output class="pocket-time" aria-live="off">1600 ns</output>
+        </div>
+        <ul class="pocket-residues" aria-label="Pocket residues; highlighted when in contact with the ligand"></ul>
+        <p class="pocket-caption">Molecular dynamics, 1.6–2.0 µs. Dashes: salt bridge, hydrogen bond and π-stacking. Related work: <a href="https://doi.org/10.1021/acschemneuro.4c00667">Chan et al., <em>ACS Chem. Neurosci.</em> 2025</a>.</p>
+      </figcaption>
+      <script type="application/json" class="pocket-data">{"fps":15,"residues":["Asp162","Ile233","Ser243","Thr244","Phe343","Phe344","Ser347"],"t":[1624,1626,1628,1630,1632,1633,1635,1637,1639,1641,1643,1645,1647,1649,1651,1653,1655,1657,1659,1661,1663,1665,1667,1669,1671,1673,1675,1677,1679,1681,1683,1685,1687,1689,1691,1693,1695,1697,1699,1700,1702,1704,1706,1708,1710,1712,1714,1716,1718,1720,1722,1724,1726,1728,1730,1732,1734,1736,1738,1740,1742,1744,1746,1748,1750,1752,1754,1756,1758,1760,1762,1764,1766,1767,1769,1771,1773,1775,1777,1779,1781,1783,1785,1787,1789,1791,1793,1795,1797,1799,1801,1803,1805,1807,1809,1811,1813,1815,1817,1819,1821,1823,1825,1827,1829,1831,1833,1834,1836,1838,1840,1842,1844,1846,1848,1850,1852,1854,1856,1858,1860,1862,1864,1866,1868,1870,1872,1874,1876,1878,1880,1882,1884,1886,1888,1890,1892,1894,1896,1898,1900,1901,1903,1905,1907,1909,1911,1913,1915,1917,1919,1921,1923,1925,1927,1929,1931,1933,1935,1937,1939,1941,1943,1945,1947,1949,1951,1953,1955,1957,1959,1961,1963,1965,1967,1968,1970,1972,1974,1976,1978,1980,1982,1984,1986,1988,1612,1614,1616,1618,1620,1622],"salt":[3.09,3.08,3.01,3.0,3.04,3.07,3.08,3.05,3.04,3.08,3.19,3.2,3.18,3.12,3.06,3.02,3.0,2.95,2.92,3.0,3.16,3.23,3.14,3.05,3.05,3.04,2.97,2.94,2.95,2.98,2.97,2.99,3.04,3.1,3.22,3.24,3.25,3.25,3.19,3.13,3.09,3.12,3.18,3.17,3.14,3.13,3.11,3.08,3.06,3.03,3.03,3.06,3.08,3.1,3.08,3.03,3.07,3.12,3.11,3.05,3.0,3.01,3.02,3.03,3.07,3.07,3.07,3.11,3.24,3.28,3.2,3.1,3.04,3.05,3.06,3.11,3.13,3.09,3.05,3.03,3.0,2.98,2.93,2.87,2.84,2.86,2.89,2.87,2.87,2.9,2.95,2.95,2.98,3.02,3.07,3.04,2.98,2.95,2.93,2.95,2.92,2.9,2.91,2.94,2.98,3.03,3.04,3.05,3.06,3.06,3.05,2.98,2.93,2.89,2.94,3.04,3.11,3.09,3.03,2.96,2.9,2.9,2.94,2.98,3.01,3.05,3.03,2.97,2.92,2.91,2.96,3.07,3.2,3.24,3.14,3.08,3.02,3.0,3.0,3.01,3.01,2.99,3.05,3.12,3.12,3.09,3.09,3.06,2.98,2.95,2.98,3.06,3.17,3.26,3.32,3.26,3.2,3.2,3.29,3.32,3.19,3.01,2.94,2.95,2.99,3.07,3.15,3.2,3.18,3.11,3.05,3.01,2.97,2.93,2.92,2.91,2.91,2.91,2.93,2.96,3.0,3.06,3.05,3.03,3.06,3.07,3.04,2.99,2.92,2.92,2.98,3.07],"contacts":["1111110","1111110","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111110","1111110","1111110","1111110","1111010","1111010","1111010","1011010","1011010","1111110","1111110","1111110","1111010","1101010","1111110","1111110","1111110","1111110","1111110","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1011010","1011010","1111010","1111010","1111010","1101110","1111110","1111110","1111110","1110110","1110010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1011010","1011010","1011010","1011010","1111010","1011010","1011110","1111110","1111110","1111110","1011110","1011010","1011010","1111010","1101110","1101110","1101110","1111110","1111110","1111110","1111110","1111110","1111010","1111110","1111110","1111110","1111110","1111110","1111110","1110110","1111110","1111110","1111010","1011010","1011110","1001110","1001110","1011110","1011110","1111110","1111110","1111110","1101010","1101010","1101010","1111010","1111110","1111110","1111010","1111010","1101010","1101010","1101010","1111010","1011010","1111110","1111110","1111010","1111010","1111010","1011010","1011110","1111110","1111110","1111110","1111010","1111010","1011010","1011010","1011010","1001010","1111010","1111010","1111110","1011010","1011010","1011010","1011010","1011110","1011010","1111010","1111010","1111010","1111010","1011110","1111010","1111010","1111010","1111010","1111010","1111010","1111110","1111110","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1111010","1011010","1111010","1111010","1111010","1111010","1111110","1111110","1101110","1101110","1101110","1101110","1101010","1101010","1111010","1111010","1111010","1111010","1111010","1111010","1111110","1111110","1111110","1111110","1111110","1111110","1111110","1111110","1111010","1111010"]}</script>
     </figure>
   </div>
 </section>
@@ -77,6 +106,52 @@
   <div class="container statement">
     <p class="eyebrow">The group</p>
     <div class="statement-text"><p>At the interface of <strong>computational chemistry, biophysics, and drug discovery.</strong> We seek to uncover molecular mechanisms and translate them into predictive strategies for designing better medicines.</p></div>
+  </div>
+</section>
+
+<section class="section tools-section" id="tools" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="tools-title">Our tools</h2>
+      <a class="link-arrow" href="https://github.com/mdcubed">MD³ on GitHub</a>
+    </div>
+    <div class="tool-cards">
+      <a class="card tool-card" href="https://mdcubed.github.io/Q/">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="tool-icon" aria-hidden="true" focusable="false">
+  <path d="M360.66,381.96 A170,170 0 1 1 389.96,352.66" fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+  <path d="M119.0,304.5 L120.4,304.2 L121.8,303.7 L123.3,303.2 L124.7,302.6 L126.1,301.8 L127.5,300.9 L129.0,299.8 L130.4,298.6 L131.8,297.2 L133.2,295.5 L134.7,293.6 L136.1,291.4 L137.5,289.0 L138.9,286.3 L140.4,283.2 L141.8,279.9 L143.2,276.2 L144.7,272.2 L146.1,267.8 L147.5,263.1 L148.9,258.2 L150.3,252.9 L151.8,247.4 L153.2,241.7 L154.6,235.9 L156.1,229.9 L157.5,223.9 L158.9,218.0 L160.3,212.1 L161.8,206.4 L163.2,200.9 L164.6,195.7 L166.0,191.0 L167.4,186.7 L168.9,183.0 L170.3,179.8 L171.7,177.3 L173.2,175.5 L174.6,174.4 L176.0,174.0 L177.4,174.4 L178.8,175.5 L180.3,177.3 L181.7,179.8 L183.1,183.0 L184.6,186.7 L186.0,191.0 L187.4,195.7 L188.8,200.9 L190.2,206.4 L191.7,212.1 L193.1,218.0 L194.5,223.9 L195.9,229.9 L197.4,235.9 L198.8,241.7 L200.2,247.4 L201.7,252.9 L203.1,258.2 L204.5,263.1 L205.9,267.8 L207.3,272.2 L208.8,276.2 L210.2,279.9 L211.6,283.2 L213.1,286.3 L214.5,289.0 L215.9,291.4 L217.3,293.6 L218.8,295.5 L220.2,297.2 L221.6,298.6 L223.0,299.8 L224.4,300.9 L225.9,301.8 L227.3,302.6 L228.7,303.2 L230.2,303.7 L231.6,304.2 L233.0,304.5 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M159.0,304.5 L160.4,304.2 L161.8,303.7 L163.3,303.2 L164.7,302.6 L166.1,301.8 L167.6,300.9 L169.0,299.8 L170.4,298.6 L171.8,297.2 L173.2,295.5 L174.7,293.6 L176.1,291.4 L177.5,289.0 L178.9,286.3 L180.4,283.2 L181.8,279.9 L183.2,276.2 L184.7,272.2 L186.1,267.8 L187.5,263.1 L188.9,258.2 L190.3,252.9 L191.8,247.4 L193.2,241.7 L194.6,235.9 L196.1,229.9 L197.5,223.9 L198.9,218.0 L200.3,212.1 L201.8,206.4 L203.2,200.9 L204.6,195.7 L206.0,191.0 L207.4,186.7 L208.9,183.0 L210.3,179.8 L211.7,177.3 L213.2,175.5 L214.6,174.4 L216.0,174.0 L217.4,174.4 L218.8,175.5 L220.3,177.3 L221.7,179.8 L223.1,183.0 L224.6,186.7 L226.0,191.0 L227.4,195.7 L228.8,200.9 L230.2,206.4 L231.7,212.1 L233.1,218.0 L234.5,223.9 L235.9,229.9 L237.4,235.9 L238.8,241.7 L240.2,247.4 L241.7,252.9 L243.1,258.2 L244.5,263.1 L245.9,267.8 L247.3,272.2 L248.8,276.2 L250.2,279.9 L251.6,283.2 L253.1,286.3 L254.5,289.0 L255.9,291.4 L257.3,293.6 L258.8,295.5 L260.2,297.2 L261.6,298.6 L263.0,299.8 L264.4,300.9 L265.9,301.8 L267.3,302.6 L268.7,303.2 L270.1,303.7 L271.6,304.2 L273.0,304.5 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M199.0,304.5 L200.4,304.2 L201.8,303.7 L203.3,303.2 L204.7,302.6 L206.1,301.8 L207.6,300.9 L209.0,299.8 L210.4,298.6 L211.8,297.2 L213.2,295.5 L214.7,293.6 L216.1,291.4 L217.5,289.0 L218.9,286.3 L220.4,283.2 L221.8,279.9 L223.2,276.2 L224.7,272.2 L226.1,267.8 L227.5,263.1 L228.9,258.2 L230.3,252.9 L231.8,247.4 L233.2,241.7 L234.6,235.9 L236.1,229.9 L237.5,223.9 L238.9,218.0 L240.3,212.1 L241.8,206.4 L243.2,200.9 L244.6,195.7 L246.0,191.0 L247.4,186.7 L248.9,183.0 L250.3,179.8 L251.7,177.3 L253.2,175.5 L254.6,174.4 L256.0,174.0 L257.4,174.4 L258.9,175.5 L260.3,177.3 L261.7,179.8 L263.1,183.0 L264.6,186.7 L266.0,191.0 L267.4,195.7 L268.8,200.9 L270.2,206.4 L271.7,212.1 L273.1,218.0 L274.5,223.9 L275.9,229.9 L277.4,235.9 L278.8,241.7 L280.2,247.4 L281.6,252.9 L283.1,258.2 L284.5,263.1 L285.9,267.8 L287.4,272.2 L288.8,276.2 L290.2,279.9 L291.6,283.2 L293.1,286.3 L294.5,289.0 L295.9,291.4 L297.3,293.6 L298.8,295.5 L300.2,297.2 L301.6,298.6 L303.0,299.8 L304.4,300.9 L305.9,301.8 L307.3,302.6 L308.7,303.2 L310.1,303.7 L311.6,304.2 L313.0,304.5 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M239.0,304.5 L240.4,304.2 L241.8,303.7 L243.3,303.2 L244.7,302.6 L246.1,301.8 L247.6,300.9 L249.0,299.8 L250.4,298.6 L251.8,297.2 L253.2,295.5 L254.7,293.6 L256.1,291.4 L257.5,289.0 L258.9,286.3 L260.4,283.2 L261.8,279.9 L263.2,276.2 L264.6,272.2 L266.1,267.8 L267.5,263.1 L268.9,258.2 L270.4,252.9 L271.8,247.4 L273.2,241.7 L274.6,235.9 L276.1,229.9 L277.5,223.9 L278.9,218.0 L280.3,212.1 L281.8,206.4 L283.2,200.9 L284.6,195.7 L286.0,191.0 L287.4,186.7 L288.9,183.0 L290.3,179.8 L291.7,177.3 L293.1,175.5 L294.6,174.4 L296.0,174.0 L297.4,174.4 L298.9,175.5 L300.3,177.3 L301.7,179.8 L303.1,183.0 L304.6,186.7 L306.0,191.0 L307.4,195.7 L308.8,200.9 L310.2,206.4 L311.7,212.1 L313.1,218.0 L314.5,223.9 L315.9,229.9 L317.4,235.9 L318.8,241.7 L320.2,247.4 L321.6,252.9 L323.1,258.2 L324.5,263.1 L325.9,267.8 L327.4,272.2 L328.8,276.2 L330.2,279.9 L331.6,283.2 L333.1,286.3 L334.5,289.0 L335.9,291.4 L337.3,293.6 L338.8,295.5 L340.2,297.2 L341.6,298.6 L343.0,299.8 L344.4,300.9 L345.9,301.8 L347.3,302.6 L348.7,303.2 L350.1,303.7 L351.6,304.2 L353.0,304.5 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M279.0,304.5 L280.4,304.2 L281.9,303.7 L283.3,303.2 L284.7,302.6 L286.1,301.8 L287.6,300.9 L289.0,299.8 L290.4,298.6 L291.8,297.2 L293.2,295.5 L294.7,293.6 L296.1,291.4 L297.5,289.0 L298.9,286.3 L300.4,283.2 L301.8,279.9 L303.2,276.2 L304.6,272.2 L306.1,267.8 L307.5,263.1 L308.9,258.2 L310.4,252.9 L311.8,247.4 L313.2,241.7 L314.6,235.9 L316.1,229.9 L317.5,223.9 L318.9,218.0 L320.3,212.1 L321.8,206.4 L323.2,200.9 L324.6,195.7 L326.0,191.0 L327.4,186.7 L328.9,183.0 L330.3,179.8 L331.7,177.3 L333.1,175.5 L334.6,174.4 L336.0,174.0 L337.4,174.4 L338.9,175.5 L340.3,177.3 L341.7,179.8 L343.1,183.0 L344.6,186.7 L346.0,191.0 L347.4,195.7 L348.8,200.9 L350.2,206.4 L351.7,212.1 L353.1,218.0 L354.5,223.9 L355.9,229.9 L357.4,235.9 L358.8,241.7 L360.2,247.4 L361.6,252.9 L363.1,258.2 L364.5,263.1 L365.9,267.8 L367.4,272.2 L368.8,276.2 L370.2,279.9 L371.6,283.2 L373.1,286.3 L374.5,289.0 L375.9,291.4 L377.3,293.6 L378.8,295.5 L380.2,297.2 L381.6,298.6 L383.0,299.8 L384.4,300.9 L385.9,301.8 L387.3,302.6 L388.7,303.2 L390.1,303.7 L391.6,304.2 L393.0,304.5 Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M119,306 L393,306" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+  <path d="M355.0,347.0 L425.7,417.7" stroke="currentColor" stroke-width="22" stroke-linecap="round"/>
+</svg>        <div>
+          <h3>Q-FEP</h3>
+<p class="tool-tagline">The ultimate free energy perturbation engine</p>          <p>Relative and absolute binding free energies, protein mutation scans and a complete GUI in one open-source package that runs on standard CPU clusters.</p>
+          <span class="tool-source">Q-FEP website <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="card tool-card" href="https://github.com/mdcubed/cns_score_calculator">
+<svg xmlns="http://www.w3.org/2000/svg" class="tool-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- brain, seen from above: two hemispheres with folds -->
+    <path d="M27 9c-5-4-13-2-15 4-5 1-8 7-5 12-4 4-2 11 3 13 0 5 6 8 11 6 2 3 5 3 6 1z"/>
+    <path d="M27 9c5-4 13-2 15 4 5 1 8 7 5 12 2 3 2 7 0 10M40 47c-3 1-6 0-7-1-2 1-4 1-6-1"/>
+    <path d="M27 9v36"/>
+    <path d="M14 16c4 0 6 3 5 6M10 29c4-1 7 1 7 5M20 37c1-3 4-4 7-3M40 16c-4 0-6 3-5 6M34 31c3-2 6-1 7 1"/>
+    <!-- molecule crossing into the brain -->
+    <path d="M48 37l8 4.6v9.2L48 55.4l-8-4.6v-9.2z" fill="var(--surface, #fff)"/>
+    <circle cx="48" cy="46.2" r="3.6" stroke-width="2.2"/>
+    <path d="M40 41.6l-5-2.9"/>
+  </g>
+</svg>        <div>
+          <h3>BBB Score Calculator</h3>
+          <p>Draw a molecule or upload a compound list to calculate its BBB score (and CNS-MPO) and inspect each molecular property’s contribution.</p>
+          <span class="tool-source">View on GitHub <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -90,20 +165,100 @@
       <a class="link-arrow" href="research.html">All research</a>
     </div>
     <div class="cards">
-      <a class="card" href="research.html#mechanism-to-prediction">
-        <span class="card-number">01</span>
+      <a class="card theme-card" href="research.html#mechanism-to-prediction">
+        <div class="card-top">
+          <span class="card-number">01</span>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-predict" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- receptor dynamics (time traces) feed a prediction (points on the diagonal) -->
+  <defs><clipPath id="art-traces"><rect x="6" y="16" width="56" height="72" rx="6"/></clipPath></defs>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="16" width="56" height="72" rx="6" stroke-width="1.5" opacity=".4"/>
+    <g clip-path="url(#art-traces)" stroke-width="2.6">
+      <path class="art-flow art-flow-1" d="M-20 34 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-2 art-hl-line" d="M-20 52 q5 -9 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-3" d="M-20 70 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+    </g>
+    <path d="M70 52H88M82 46l6 6-6 6" stroke-width="3"/>
+    <path d="M98 12V88H154" stroke-width="1.5" opacity=".45"/>
+    <path d="M98 88 150 20" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>
+  </g>
+  <g fill="currentColor">
+    <circle class="art-dot" cx="108" cy="79" r="3.8"/>
+    <circle class="art-dot" cx="117" cy="60" r="3.8"/>
+    <circle class="art-dot art-hl" cx="127" cy="47" r="4.6"/>
+    <circle class="art-dot" cx="137" cy="40" r="3.8"/>
+    <circle class="art-dot" cx="146" cy="28" r="3.8"/>
+  </g>
+</svg>        </div>
         <h3>Mechanism to prediction</h3>
         <p>Connecting receptor dynamics to precision GPCR pharmacology. We combine molecular simulations and interpretable machine learning to investigate ligand selectivity, signaling bias, and the effects of genetic variants and receptor isoforms.</p>
       </a>
-      <a class="card" href="research.html#photoswitchable-ligand-design">
-        <span class="card-number">02</span>
+      <a class="card theme-card" href="research.html#photoswitchable-ligand-design">
+        <div class="card-top">
+          <span class="card-number">02</span>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-switch" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- azobenzene: light switches it from trans to cis -->
+  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 32 47.86 40V56L34 64 20.14 56V40Z"/>
+    <circle cx="34" cy="48" r="8" stroke-width="2.2"/>
+    <path d="M47.86 56 59.98 49 72.1 56M64.4 46.94 71.68 51.14"/>
+    <g class="art-rotor">
+      <path d="M72.1 56 84.22 49M98.08 25 111.94 33V49L98.08 57 84.22 49V33Z"/>
+      <circle cx="98.08" cy="41" r="8" stroke-width="2.2"/>
+    </g>
+  </g>
+  <circle class="art-hl" cx="59.98" cy="49" r="3.4"/>
+  <circle class="art-hl" cx="72.1" cy="56" r="3.4"/>
+  <g class="art-photon">
+    <path class="art-hl-line" d="M64 2q4 4 0 8t0 8 0 8" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+    <path class="art-hl" d="M58.5 27H69.5L64 36Z"/>
+    <text class="art-label" x="74" y="16">hν</text>
+  </g>
+</svg>        </div>
         <h3>Photoswitchable ligand design</h3>
         <p>Toward predictive design of light-controlled ligands. We aim to combine molecular modeling, machine learning, and free-energy methods in a platform for photoswitchable ligand design.</p>
       </a>
-      <a class="card" href="research.html#allosteric-modulation">
-        <span class="card-number">03</span>
+      <a class="card theme-card" href="research.html#allosteric-modulation">
+        <div class="card-top">
+          <span class="card-number">03</span>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-allo" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- a receptor with an orthosteric site (top) and an allosteric site (side):
+       the modulator binds, then the ligand -->
+  <path d="M4 38H46M114 38H156M4 82H46M114 82H156" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" opacity=".5"/>
+  <path d="M58 24H69A11 11 0 0 0 91 24H102Q114 24 114 36V52L104 62 114 72V84Q114 96 102 96H58Q46 96 46 84V36Q46 24 58 24Z"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <circle class="art-ligand art-hl" cx="80" cy="5" r="9"/>
+  <path class="art-modulator" d="M134 62 144 52.5V71.5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <path class="art-signal" d="M64 104q16 8 32 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>        </div>
         <h3>Allosteric modulation</h3>
         <p>Exploring positive and negative allosteric modulators (PAMs and NAMs) of GPCRs and neurotrophin receptors to guide selective control of cellular signaling.</p>
+      </a>
+      <a class="card theme-card" href="research.html#free-energy-perturbation">
+        <div class="card-top">
+          <span class="card-number">04</span>
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-fep" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- overlapping λ windows; as λ goes from 0 to 1 a substituent grows on the ring -->
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 92H154" stroke-width="1.5" opacity=".45"/>
+    <g stroke-width="2.2" opacity=".8">
+    <path class="art-trace" pathLength="1" d="M-4 92C10 92 12 54 20 54S30 92 44 92"/>
+    <path class="art-trace" pathLength="1" d="M18 92C32 92 34 54 42 54S52 92 66 92"/>
+    <path class="art-trace" pathLength="1" d="M40 92C54 92 56 54 64 54S74 92 88 92"/>
+    <path class="art-trace" pathLength="1" d="M62 92C76 92 78 54 86 54S96 92 110 92"/>
+    <path class="art-trace" pathLength="1" d="M84 92C98 92 100 54 108 54S118 92 132 92"/>
+    <path class="art-trace" pathLength="1" d="M106 92C120 92 122 54 130 54S140 92 154 92"/>
+    </g>
+    <path d="M62 13 71.53 18.5V29.5L62 35 52.47 29.5V18.5Z" stroke-width="3"/>
+    <circle cx="62" cy="24" r="5" stroke-width="2"/>
+    <path d="M71.53 18.5 81 13" stroke-width="3"/>
+  </g>
+  <circle class="art-grow art-hl" cx="87" cy="9.5" r="6.5"/>
+  <circle class="art-slide art-hl" cx="20" cy="92" r="4.5"/>
+  <text class="art-label" x="148" y="104">λ</text>
+</svg>        </div>
+        <h3>Free energy perturbation</h3>
+        <p>Making binding free energy calculations accessible, efficient and accurate. We develop Q-FEP, an open-source suite for relative and absolute binding free energies and protein mutation scans that runs on standard CPU clusters.</p>
       </a>
     </div>
   </div>
@@ -116,21 +271,28 @@
         <p class="eyebrow">02 · People</p>
         <h2>People</h2>
       </div>
-      <a class="link-arrow" href="people.html">Meet the group</a>
+      <div class="people-actions">
+        <label class="project-toggle">
+          <input type="checkbox" aria-controls="group-members"> Show project titles
+        </label>
+        <a class="link-arrow" href="people.html">Meet the group</a>
+      </div>
     </div>
-    <ul class="faces">
+    <ul class="faces" id="group-members">
       <li>
         <a href="people.html#icaro-simon">
           <img src="assets/people/icaro-simon.jpg" alt="" loading="lazy">
-          <span class="face-name">Icaro Ariel Simon</span>
+          <span class="face-name">Icaro A. Simon</span>
           <span class="face-role">Principal Investigator</span>
+          <span class="face-project">From molecular mechanisms to predictive drug design</span>
         </a>
       </li>
       <li>
         <a href="people.html#pablo-baceiredo-macho">
           <img src="assets/people/pablo-baceiredo-macho.jpg" alt="" loading="lazy">
           <span class="face-name">Pablo Baceiredo Macho</span>
-          <span class="face-role">PhD Student</span>
+          <span class="face-role">PhD Fellow</span>
+          <span class="face-project">Predicting ligand- and variant-specific GPCR signaling</span>
         </a>
       </li>
       <li>
@@ -138,6 +300,7 @@
           <img src="assets/people/louise-windfeld-pedini.jpg" alt="" loading="lazy">
           <span class="face-name">Louise Windfeld-Pedini</span>
           <span class="face-role">MSc Student</span>
+          <span class="face-project">Biased signaling in serotonin receptors</span>
         </a>
       </li>
       <li>
@@ -145,6 +308,7 @@
           <img src="assets/people/simon-guldbrandt-kristensen.jpg" alt="" loading="lazy">
           <span class="face-name">Simon Guldbrandt Kristensen</span>
           <span class="face-role">MSc Student</span>
+          <span class="face-project">Structure-guided discovery of modulators of an orphan receptor</span>
         </a>
       </li>
       <li>
@@ -152,6 +316,7 @@
           <img src="assets/people/irem-demiray.jpeg" alt="" loading="lazy">
           <span class="face-name">Irem Demiray</span>
           <span class="face-role">MSc Student</span>
+          <span class="face-project">Molecular dynamics exploration of biased signaling in two histamine receptor isoforms</span>
         </a>
       </li>
       <li>
@@ -159,6 +324,7 @@
           <img src="assets/people/julien-reissmann.jpg" alt="" loading="lazy">
           <span class="face-name">Julien Reißmann</span>
           <span class="face-role">Guest Researcher</span>
+          <span class="face-project">Ligand-dependent signaling in class B incretin GPCRs</span>
         </a>
       </li>
     </ul>
@@ -211,16 +377,16 @@
     </div>
     <div class="news-list">
       <article class="news-item">
+        <p class="news-date">5 December 2026</p>
+        <div><h3><a href="news.html#2026-12-05-q-fep">Q-FEP: the ultimate free energy perturbation engine</a></h3></div>
+      </article>
+      <article class="news-item">
         <p class="news-date">11 November 2026</p>
-        <div><h3><a href="news.html#2026-11-11-ucph-qligfep-qresfep">A UCPH version of QligFEP and QresFEP</a></h3></div>
+        <div><h3><a href="news.html#2026-11-11-pharma-innovation-challenge-award">Icaro A. Simon wins the Pharma Innovation Challenge Award</a></h3></div>
       </article>
       <article class="news-item">
         <p class="news-date">30 October 2026</p>
         <div><h3><a href="news.html#2026-10-30-isbuc-poster-awards">Two poster awards at the ISBUC annual meeting</a></h3></div>
-      </article>
-      <article class="news-item">
-        <p class="news-date">29 October 2026</p>
-        <div><h3><a href="news.html#2026-10-29-julien-thesis-defence">Julien defends his master’s thesis with the highest grade</a></h3></div>
       </article>
     </div>
   </div>

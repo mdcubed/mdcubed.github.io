@@ -4,17 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Publications | MD³ Group — Computational Pharmacology</title>
-  <meta name="description" content="Publications by Icaro Ariel Simon, including work completed before the formation of MD³.">
+  <meta name="description" content="Publications by Icaro A. Simon, including work completed before the formation of MD³.">
   <meta name="theme-color" content="#0B1A33">
   <meta property="og:title" content="Publications | MD³ Group — Computational Pharmacology">
   <meta property="og:site_name" content="MD³ Group — Computational Pharmacology">
-  <meta property="og:description" content="Publications by Icaro Ariel Simon, including work completed before the formation of MD³.">
+  <meta property="og:description" content="Publications by Icaro A. Simon, including work completed before the formation of MD³.">
   <script>
     /* Light is the default (data-theme on <html>); a visitor who picked the dark theme keeps it.
        To make dark the default instead, swap 'light' and 'dark' here and on the <html> tag. */
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
+    /* Lets the stylesheet hide content that the script will animate in;
+       if the script never runs, everything is shown after 2.5 s. */
+    document.documentElement.classList.add('js');
+    setTimeout(function () {
+      if (!window.md3Ready) document.documentElement.classList.remove('js');
+    }, 2500);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -24,8 +30,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=2c817d32">
-  <script defer src="assets/main.js?v=2c817d32"></script>
+  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
+  <script defer src="assets/main.js?v=12ba557f"></script>
 </head>
 <body class="page-publications">
   <a class="skip" href="#main">Skip to content</a>
@@ -57,11 +63,12 @@
 
   <main id="main">
     <section class="page-head band-a">
+      <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
       <div class="container">
         <div>
           <p class="eyebrow">Research output</p>
           <h1>Publications</h1>
-<p class="lead">Publications by Icaro Ariel Simon, including work completed before the formation of MD³.</p>        </div>
+<p class="lead">Publications by Icaro A. Simon, including work completed before the formation of MD³.</p>        </div>
       </div>
     </section>
     <div class="container page-body">

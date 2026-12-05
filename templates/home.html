@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
+  <canvas class="particles" data-particles aria-hidden="true"></canvas>
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow">{{ page.eyebrow }}</p>
@@ -8,10 +9,38 @@
       <p class="lead">{{ page.lead }}</p>
       <div class="actions">
         <a class="button" href="research.html">Our research</a>
-        <a class="link-arrow" href="{{ site.github }}">GitHub</a>
+        <a class="link-arrow" href="#tools">Our tools</a>
       </div>
     </div>
-    {% if page.image %}
+    {% set movie = page.movie %}
+    {% if movie and movie.data %}
+    {% set base = "assets/" ~ movie.name ~ "/" ~ movie.name %}
+    <figure class="pocket" data-pocket>
+      <div class="pocket-stage">
+        <video class="pocket-video" muted loop playsinline preload="auto" width="1000" height="750"
+               poster="{{ base }}-light.webp?v={{ movie.version }}" aria-label="{{ movie.alt }}"
+               data-base="{{ base }}" data-version="{{ movie.version }}">
+          <source src="{{ base }}-light.webm?v={{ movie.version }}" type="video/webm">
+          <source src="{{ base }}-light.mp4?v={{ movie.version }}" type="video/mp4">
+        </video>
+      </div>
+      <figcaption class="pocket-panel">
+        <p class="pocket-title">{{ movie.title_html }}</p>
+        <div class="pocket-timeline">
+          <button class="pocket-play" type="button" hidden>Pause</button>
+          <div class="pocket-track">
+            <div class="ramp" aria-hidden="true">{% for i in range(10) %}<span></span>{% endfor %}</div>
+            <div class="pocket-progress" aria-hidden="true"></div>
+            <input class="pocket-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Simulation time" hidden>
+          </div>
+          <output class="pocket-time" aria-live="off">1600 ns</output>
+        </div>
+        <ul class="pocket-residues" aria-label="Pocket residues; highlighted when in contact with the ligand"></ul>
+        <p class="pocket-caption">{{ movie.caption_html }}</p>
+      </figcaption>
+      <script type="application/json" class="pocket-data">{{ movie.data }}</script>
+    </figure>
+    {% elif page.image %}
     <figure class="hero-figure">
       <img src="assets/{{ page.image }}" alt="{{ page.image_alt }}" width="1100" height="1412">
     </figure>
@@ -26,6 +55,28 @@
   </div>
 </section>
 
+<section class="section tools-section" id="tools" aria-labelledby="tools-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="tools-title">Our tools</h2>
+      <a class="link-arrow" href="{{ site.github }}">MD³ on GitHub</a>
+    </div>
+    <div class="tool-cards">
+      {% for tool in page.tools %}
+      <a class="card tool-card" href="{{ tool.url }}">
+        {% include "icons/" ~ tool.icon ~ ".svg" %}
+        <div>
+          <h3>{{ tool.name }}</h3>
+          {% if tool.tagline %}<p class="tool-tagline">{{ tool.tagline }}</p>{% endif %}
+          <p>{{ tool.summary }}</p>
+          <span class="tool-source">{{ tool.link_label or "View on GitHub" }} <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -37,8 +88,11 @@
     </div>
     <div class="cards">
       {% for theme in themes %}
-      <a class="card" href="research.html#{{ theme.slug }}">
-        <span class="card-number">{{ '%02d' % loop.index }}</span>
+      <a class="card theme-card" href="research.html#{{ theme.slug }}">
+        <div class="card-top">
+          <span class="card-number">{{ '%02d' % loop.index }}</span>
+          {% include "illustrations/" ~ theme.slug ~ ".svg" ignore missing %}
+        </div>
         <h3>{{ theme.title }}</h3>
         <p>{{ theme.summary }}</p>
       </a>
@@ -54,15 +108,23 @@
         <p class="eyebrow">02 · People</p>
         <h2>{{ page.people_title }}</h2>
       </div>
-      <a class="link-arrow" href="people.html">Meet the group</a>
+      <div class="people-actions">
+        <label class="project-toggle">
+          <input type="checkbox" aria-controls="group-members"> Show project titles
+        </label>
+        <a class="link-arrow" href="people.html">Meet the group</a>
+      </div>
     </div>
-    <ul class="faces">
+    <ul class="faces" id="group-members">
       {% for person in people %}
       <li>
         <a href="people.html#{{ person.slug }}">
           <img src="assets/people/{{ person.photo }}" alt="" loading="lazy">
           <span class="face-name">{{ person.name }}</span>
           <span class="face-role">{{ person.role }}</span>
+          {% if person.project_title %}
+          <span class="face-project">{{ person.project_title }}</span>
+          {% endif %}
         </a>
       </li>
       {% endfor %}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-allo" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- a receptor with an orthosteric site (top) and an allosteric site (side):
+       the modulator binds, then the ligand -->
+  <path d="M4 38H46M114 38H156M4 82H46M114 82H156" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" opacity=".5"/>
+  <path d="M58 24H69A11 11 0 0 0 91 24H102Q114 24 114 36V52L104 62 114 72V84Q114 96 102 96H58Q46 96 46 84V36Q46 24 58 24Z"
+        fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <circle class="art-ligand art-hl" cx="80" cy="5" r="9"/>
+  <path class="art-modulator" d="M134 62 144 52.5V71.5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+  <path class="art-signal" d="M64 104q16 8 32 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

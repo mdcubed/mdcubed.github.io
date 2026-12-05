@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="tool-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- brain, seen from above: two hemispheres with folds -->
+    <path d="M27 9c-5-4-13-2-15 4-5 1-8 7-5 12-4 4-2 11 3 13 0 5 6 8 11 6 2 3 5 3 6 1z"/>
+    <path d="M27 9c5-4 13-2 15 4 5 1 8 7 5 12 2 3 2 7 0 10M40 47c-3 1-6 0-7-1-2 1-4 1-6-1"/>
+    <path d="M27 9v36"/>
+    <path d="M14 16c4 0 6 3 5 6M10 29c4-1 7 1 7 5M20 37c1-3 4-4 7-3M40 16c-4 0-6 3-5 6M34 31c3-2 6-1 7 1"/>
+    <!-- molecule crossing into the brain -->
+    <path d="M48 37l8 4.6v9.2L48 55.4l-8-4.6v-9.2z" fill="var(--surface, #fff)"/>
+    <circle cx="48" cy="46.2" r="3.6" stroke-width="2.2"/>
+    <path d="M40 41.6l-5-2.9"/>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 ---
-name: Icaro Ariel Simon
+name: Icaro A. Simon
 role: Principal Investigator
 order: 1
 photo: icaro-simon.jpg

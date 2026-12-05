@@ -1,6 +1,6 @@
 ---
 name: Pablo Baceiredo Macho
-role: PhD Student
+role: PhD Fellow
 order: 2
 photo: pablo-baceiredo-macho.jpg
 theme: mechanism-to-prediction

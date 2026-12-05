@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-predict" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+  <!-- receptor dynamics (time traces) feed a prediction (points on the diagonal) -->
+  <defs><clipPath id="art-traces"><rect x="6" y="16" width="56" height="72" rx="6"/></clipPath></defs>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="16" width="56" height="72" rx="6" stroke-width="1.5" opacity=".4"/>
+    <g clip-path="url(#art-traces)" stroke-width="2.6">
+      <path class="art-flow art-flow-1" d="M-20 34 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-2 art-hl-line" d="M-20 52 q5 -9 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+      <path class="art-flow art-flow-3" d="M-20 70 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
+    </g>
+    <path d="M70 52H88M82 46l6 6-6 6" stroke-width="3"/>
+    <path d="M98 12V88H154" stroke-width="1.5" opacity=".45"/>
+    <path d="M98 88 150 20" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>
+  </g>
+  <g fill="currentColor">
+    <circle class="art-dot" cx="108" cy="79" r="3.8"/>
+    <circle class="art-dot" cx="117" cy="60" r="3.8"/>
+    <circle class="art-dot art-hl" cx="127" cy="47" r="4.6"/>
+    <circle class="art-dot" cx="137" cy="40" r="3.8"/>
+    <circle class="art-dot" cx="146" cy="28" r="3.8"/>
+  </g>
+</svg>
