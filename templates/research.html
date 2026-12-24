@@ -1,31 +1,97 @@
 {% extends "base.html" %}
-{% block head_aside %}
-{% if page.image %}
-<figure class="head-figure">
-  <img src="assets/{{ page.image }}" alt="{{ page.image_alt }}" width="1100" height="1412">
-  {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
-</figure>
-{% endif %}
-{% endblock %}
 {% block content %}
 <nav class="theme-index" aria-label="Research themes">
   {% for theme in themes %}
   <a href="#{{ theme.slug }}"><span>{{ '%02d' % loop.index }}</span>{{ theme.title }}</a>
   {% endfor %}
 </nav>
+
+{% if page.vision %}
+<section class="vision-band" aria-labelledby="vision-title">
+  <p class="eyebrow">Scientific vision</p>
+  <h2 id="vision-title">{{ page.vision.heading }}</h2>
+  <p>{{ page.vision.text }}</p>
+</section>
+{% endif %}
+
 {% for theme in themes %}
 <article class="theme" id="{{ theme.slug }}">
   <div class="theme-aside">
     <div class="theme-number" aria-hidden="true">{{ '%02d' % loop.index }}</div>
-    {% include "illustrations/" ~ theme.slug ~ ".svg" ignore missing %}
   </div>
   <div class="theme-body">
     <h2>{{ theme.title }}</h2>
     <p class="theme-summary">{{ theme.summary }}</p>
+    {% if theme.tags %}
+    <ul class="tag-row tag-row-theme" aria-label="Key methods">
+      {% for tag in theme.tags %}
+      <li class="method-tag">{{ tag }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if theme.sim %}
+    <figure class="theme-sim">
+      <div class="sim-stage sim-stage-theme">
+        <canvas class="sim-canvas" data-sim="{{ theme.sim }}" aria-hidden="true"></canvas>
+      </div>
+      {% if theme.sim_hint %}<figcaption>{{ theme.sim_hint }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
     <div class="prose">{{ theme.html }}</div>
+    {% if theme.figure %}
+    <figure class="theme-figure{% if theme.figure_frame %} theme-figure-framed{% endif %}">
+      <img src="assets/research/{{ theme.figure }}" alt="{{ theme.figure_alt }}" loading="lazy">
+      {% if theme.figure_caption %}<figcaption>{{ theme.figure_caption }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
   </div>
 </article>
 {% endfor %}
+
+{% if page.horizon %}
+<section class="research-section" aria-labelledby="horizon-title">
+  <p class="eyebrow">Looking ahead</p>
+  <h2 id="horizon-title">Research horizon</h2>
+  <div class="table-wrap horizon-wrap">
+    <table class="horizon-table">
+      <thead>
+        <tr>
+          <th>Research line</th>
+          <th>Foundation &amp; open release</th>
+          <th>Multi-target validation</th>
+          <th>Generalised toolkit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in page.horizon %}
+        <tr>
+          <th scope="row">{{ row.line }}</th>
+          <td>{{ row.stage1 }}</td>
+          <td>{{ row.stage2 }}</td>
+          <td>{{ row.stage3 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if page.practices %}
+<section class="research-section" aria-labelledby="practices-title">
+  <p class="eyebrow">How we work</p>
+  <h2 id="practices-title">Open-science &amp; collaborative practice</h2>
+  <div class="practice-grid">
+    {% for item in page.practices %}
+    <article class="practice-card">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% if page.html %}
 <div class="theme theme-closing">
   <div></div>

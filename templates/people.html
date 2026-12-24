@@ -7,8 +7,10 @@
     <p class="eyebrow">{{ person.role }}</p>
     <h2>{{ person.name }}</h2>
     {{ person.bio_html }}
-    {% if person.github or person.linkedin %}
+    {% if person.orcid or person.scholar or person.github or person.linkedin %}
     <p class="person-links">
+      {% if person.orcid %}<a class="link-arrow" href="{{ person.orcid }}">ORCID</a>{% endif %}
+      {% if person.scholar %}<a class="link-arrow" href="{{ person.scholar }}">Google Scholar</a>{% endif %}
       {% if person.github %}<a class="link-arrow" href="{{ person.github }}">GitHub</a>{% endif %}
       {% if person.linkedin %}<a class="link-arrow" href="{{ person.linkedin }}">LinkedIn</a>{% endif %}
     </p>
@@ -25,18 +27,84 @@
 </article>
 {% endfor %}
 
+{% if page.external_supervision %}
+<section class="external-supervision" aria-labelledby="external-title">
+  <p class="eyebrow">Co-supervision</p>
+  <h2 id="external-title">External PhD co-supervision</h2>
+  <div class="external-list">
+    {% for person in page.external_supervision %}
+    <article class="external-item">
+      <p class="alumni-meta">{{ person.years }} · {{ person.institution }}</p>
+      <h3>{{ person.name }}</h3>
+      <p class="external-role">{{ person.role }}</p>
+      <p class="external-project">{{ person.project }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% if page.alumni %}
 <section class="alumni" aria-labelledby="alumni-title">
+  <p class="eyebrow">Former members &amp; trainees</p>
   <h2 id="alumni-title">Alumni</h2>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Years</th><th>Name</th><th>Role</th><th>Home institution</th><th>Project</th></tr></thead>
-      <tbody>
-        {% for person in page.alumni %}
-        <tr><td class="nowrap">{{ person.years }}</td><th scope="row">{{ person.name }}</th><td>{{ person.role }}</td><td>{{ person.institution }}</td><td>{{ person.project }}</td></tr>
+  <div class="alumni-grid">
+    {% for person in page.alumni %}
+    <article class="alumni-card">
+      <img class="alumni-photo" src="assets/people/{{ person.photo }}" alt="Portrait of {{ person.name }}" loading="lazy">
+      <div class="alumni-body">
+        <p class="alumni-meta">{{ person.years }} · {{ person.institution }}</p>
+        <h3>{{ person.name }}</h3>
+        <p class="alumni-role">{{ person.role }}</p>
+        <p class="alumni-project">{{ person.project }}</p>
+        {% if person.outcome or person.paper_url or person.linkedin %}
+        <div class="alumni-foot">
+          {% if person.outcome %}<span class="alumni-outcome">{{ person.outcome }}</span>{% endif %}
+          {% if person.paper_url %}<a class="link-arrow" href="{{ person.paper_url }}">{{ person.paper_label }}</a>{% endif %}
+          {% if person.linkedin %}<a class="link-arrow" href="{{ person.linkedin }}">LinkedIn</a>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if page.alumni_note %}<p class="alumni-note">{{ page.alumni_note }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if page.track_record %}
+<section class="track-record" aria-labelledby="track-record-title">
+  <p class="eyebrow">PI background</p>
+  <h2 id="track-record-title">Career &amp; recognition</h2>
+  <div class="track-grid">
+    {% if page.track_record.positions %}
+    <div class="track-col">
+      <h3>Positions &amp; education</h3>
+      <ul class="track-list">
+        {% for item in page.track_record.positions %}
+        <li>
+          <span class="track-period">{{ item.period }}</span>
+          <strong class="track-title">{{ item.title }}</strong>
+          <span class="track-detail">{{ item.detail }}</span>
+        </li>
         {% endfor %}
-      </tbody>
-    </table>
+      </ul>
+    </div>
+    {% endif %}
+    {% if page.track_record.recognition %}
+    <div class="track-col">
+      <h3>Recognition &amp; service</h3>
+      <ul class="track-list">
+        {% for item in page.track_record.recognition %}
+        <li>
+          <span class="track-period">{{ item.period }}</span>
+          <strong class="track-title">{{ item.title }}</strong>
+          <span class="track-detail">{{ item.detail | safe }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
   </div>
 </section>
 {% endif %}

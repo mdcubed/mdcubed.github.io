@@ -44,7 +44,7 @@ Description of the project. Everything under the `##` heading is shown
 in the "research" column.
 ```
 
-When someone leaves, delete their file and add a line to `alumni:` in `content/people.md`.
+When someone leaves, delete their file and add an entry (including their `photo:` in `assets/people/`) to `alumni:` in `content/people.md`.
 
 ### Add a research theme
 
@@ -106,7 +106,7 @@ Recurring elements: the cream→bronze ramp strip at the top of every page, the
 eyebrow (short gold rule plus uppercase label), cards with a gold top border, a
 gold left rule for notes, and one fully outlined gold box for the contact prompt.
 
-### Motion and the binding-pocket movie
+### Binding-pocket movie and scientific figures
 
 - **Movie (home page).** `assets/pocket/` holds a molecular-dynamics movie of
   anhalidine in the 5-HT7 receptor, rendered from the original PyMOL session by
@@ -119,13 +119,18 @@ gold left rule for notes, and one fully outlined gold box for the contact prompt
   ligand for every frame; the page shows them under the movie, and the time line
   can be dragged. Title and caption are in `content/home.md` (`movie:`); without
   the movie files the page falls back to `image`.
-- **Research illustrations.** `templates/illustrations/<theme>.svg`, named after the
-  file in `content/research/`. Line drawings in the accent colour; the parts with
-  `art-*` classes are animated in `assets/style.css`. A theme without a file just
-  has no drawing.
-- **Particles and reveals.** The drifting particles in the page headers and the
-  fade-in of sections are in `assets/main.js`. Everything stops for visitors who
-  ask their system for reduced motion.
+- **Research animations.** Four simple schematics drawn in `assets/main.js`
+  (`sim: ensemble|photoswitch|pocket|fep` in a research theme). They show no
+  numbers, because they are illustrations and not data.
+- **Header drawings.** Line drawings in `templates/decor/`, chosen with `decor:`
+  at the top of a page: `messengers` (serotonin, dopamine, histamine),
+  `waterbox`, `receptor` and `contacts`. A page can use `image:` instead.
+- **Research figures.** Real PyMOL renders and tool screenshots live in
+  `assets/research/` and are attached to a theme with `figure:`, `figure_alt:`,
+  `figure_caption:`, and optional `figure_frame: true` in its front matter.
+- **Tool visuals.** Official tool logos and molecular renders live in
+  `assets/tools/` (supporting `visual_light:`/`visual_dark:` theme pairs or a
+  single `visual:` file in `content/home.md`).
 
 ### Logo
 
@@ -153,7 +158,7 @@ In the repository's **Settings → Pages**, the source must be **GitHub Actions*
 
 ## Sources
 
-- Bibliometrics are a Google Scholar snapshot (7 November 2026). Update the
+- Bibliometrics are a Google Scholar snapshot (21 December 2026). Update the
   values and `as_of` together.
 - The publication list follows the PI's supplied list (11 articles, 1 preprint);
   abbreviated author lists and the shared-first-author note are as supplied.

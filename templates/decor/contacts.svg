@@ -1,0 +1,10 @@
+<svg class="decor" viewBox="0 0 280 240" aria-hidden="true" focusable="false">
+<path class="d-pocket" d="M30 20C-8 90 4 200 70 226C140 252 250 236 268 160C282 100 262 40 226 14"/>
+<path class="d-dash" d="M42 58L96 100"/><circle class="d-head" cx="42" cy="58" r="9"/>
+<path class="d-dash" d="M228 48L176 92"/><circle class="d-head" cx="228" cy="48" r="9"/>
+<path class="d-dash" d="M244 176L186 140"/><circle class="d-head" cx="244" cy="176" r="9"/>
+<path class="d-dash" d="M60 190L106 146"/><circle class="d-head" cx="60" cy="190" r="9"/>
+<g class="d-float">
+<path class="d-gold" d="M144.5 135.0L122.0 148.0L99.5 135.0L99.5 109.0L122.0 96.0L144.5 109.0zM189.5 135.0L167.0 148.0L144.5 135.0L144.5 109.0L167.0 96.0L189.5 109.0z"/><circle class="d-dot" cx="99.500" cy="109" r="5"/><circle class="d-dot" cx="167" cy="96" r="5"/><circle class="d-dot" cx="189.500" cy="135" r="5"/><circle class="d-dot" cx="99.500" cy="135" r="5"/>
+</g>
+</svg>

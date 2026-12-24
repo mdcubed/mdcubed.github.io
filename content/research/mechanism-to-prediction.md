@@ -1,13 +1,11 @@
 ---
 title: Mechanism to prediction
 order: 1
-summary: Connecting receptor dynamics to precision GPCR pharmacology. We combine molecular simulations and interpretable machine learning to investigate ligand selectivity, signaling bias, and the effects of genetic variants and receptor isoforms.
+summary: Using receptor dynamics to predict ligand selectivity, signaling bias, and the effects of genetic variants.
+sim: ensemble
+sim_hint: "Schematic energy landscape of two receptor states."
 ---
 
-We aim to turn dynamic molecular mechanisms into predictive descriptors of receptor function. Our approach combines membrane-embedded molecular dynamics simulations, free-energy calculations, and machine learning grounded in biophysical features. These features include time-resolved contacts, activation switches, helix motions, hydration, and allosteric communication.
+Ligands with similar affinity can trigger different signaling pathways. We run membrane MD and enhanced-sampling simulations of GPCRs to find the motions, contacts, and water networks behind these differences, and use them to train interpretable machine-learning models. We focus on serotonin, dopamine, and histamine receptors.
 
-Our research spans serotonin, dopamine, and histamine receptors, alongside incretin receptors and an orphan receptor. The goal is to connect simulation-derived features with experimental pharmacology and evaluate predictions on previously unseen ligands and variants.
-
-> **Building on published results.** Published work provides a practical foundation for this approach. In a collaborative study, structure–activity analysis and molecular modeling helped identify β-arrestin-biased serotonin 5-HT2A receptor agonists. These experimentally characterized ligands demonstrate how molecular insight can guide the discovery of compounds with distinct signaling profiles, supporting the feasibility of our mechanism-informed design strategy.
->
-> [Poulie et al., Journal of Medicinal Chemistry (2022)](https://doi.org/10.1021/acs.jmedchem.2c00702)
+> **Published work:** serotonin receptor structures ([*Nature*, 2021](https://doi.org/10.1038/s41586-021-03376-8)), G protein selectivity ([*Mol. Cell*, 2022](https://doi.org/10.1016/j.molcel.2022.05.031)), biased 5-HT<sub>2A</sub> agonists ([*J. Med. Chem.*, 2022](https://doi.org/10.1021/acs.jmedchem.2c00702)), selectivity hotspots ([*Trends Pharmacol. Sci.*, 2023](https://doi.org/10.1016/j.tips.2023.09.012)), and 5-HT<sub>7</sub> inverse agonists ([*ACS Chem. Neurosci.*, 2025](https://doi.org/10.1021/acschemneuro.4c00667)).

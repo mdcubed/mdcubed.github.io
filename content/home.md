@@ -17,14 +17,26 @@ about_label: The group
 themes_title: Research themes
 tools:
   - name: Q-FEP
-    icon: q
-    tagline: The ultimate free energy perturbation engine
-    summary: Relative and absolute binding free energies, protein mutation scans and a complete GUI in one open-source package that runs on standard CPU clusters.
+    visual_light: qfep-light.svg
+    visual_dark: qfep-dark.svg
+    visual_alt: Q-FEP logo showing overlapping free-energy perturbation windows
+    tagline: Free-energy perturbation suite
+    summary: Relative and absolute binding free energies, mutation scans, and a browser GUI for standard CPU clusters.
     url: https://mdcubed.github.io/Q/
     link_label: Q-FEP website
+  - name: PSW-Designer
+    visual_light: psw-light.svg
+    visual_dark: psw-dark.svg
+    visual_alt: Skeletal structure of trans-azobenzene
+    tagline: Photopharmacology design platform
+    summary: Open-source KNIME workflow to mine ChEMBL, enumerate photoswitches, and prioritize candidates by docking.
+    url: https://hub.knime.com/icarosimon/spaces/PSW-Designer/latest/
+    link_label: KNIME Hub
   - name: BBB Score Calculator
-    icon: bbb
-    summary: Draw a molecule or upload a compound list to calculate its BBB score (and CNS-MPO) and inspect each molecular property’s contribution.
+    visual: propranolol.webp
+    visual_alt: Ball-and-stick 3D render of propranolol
+    tagline: CNS-MPO & BBB scoring
+    summary: Compute BBB and CNS-MPO scores in the browser and inspect each property’s contribution.
     url: https://github.com/mdcubed/cns_score_calculator
 people_title: People
 publications_title: Recent publications
@@ -34,4 +46,4 @@ contact_text: We are always looking for master’s students interested in develo
 contact_button: Get in touch
 ---
 
-At the interface of **computational chemistry, biophysics, and drug discovery.** We seek to uncover molecular mechanisms and translate them into predictive strategies for designing better medicines.
+AI can predict protein structures. We use **molecular dynamics and free-energy calculations** to study what a structure alone does not show: how receptors move, how strongly ligands bind, and why similar molecules can have different effects.

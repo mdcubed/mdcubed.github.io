@@ -6,10 +6,11 @@
 
 - year: 2026
   title: Exploring a Druggable Hydrophobic Tunnel in the 5-HT2A Receptor with Potent Phenethylamines
-  authors: Simon, I.A.; Pottie, E.; Jensen, M.K.; Harpsøe, K.; Jensen, A.A.; Kristensen, J.L.; Stove, C.P.; Poulie, C.B.M.
+  authors: Simon, I.A.*; Pottie, E.*; Jensen, M.K.; Harpsøe, K.; Jensen, A.A.; Kristensen, J.L.; Stove, C.P.; Poulie, C.B.M.
   journal: J. Med. Chem., 2026, 69, 19, 22784–22804.
   url: https://doi.org/10.1021/acs.jmedchem.6c01973
   type: article
+  note: '* Shared first authors.'
 
 - year: 2025
   title: A Radiolabeled Photoswitchable G Protein-Coupled Receptor Antagonist Enlightens Ligand Binding Kinetics Associated with Photoswitching
@@ -27,7 +28,7 @@
 
 - year: 2024
   title: Pharmacological Characterization and Radiolabeling of VUF15485, a High-Affinity Small-Molecule Agonist for the Atypical Chemokine Receptor ACKR3
-  authors: Zarca, A.M.; Adlere, I.; Viciano, C.P.; Arimont-Segura, M.; Meyrath, M.; Simon, I.A.; et al.
+  authors: Zarca, A.M.; Adlere, I.; Viciano, C.P.; Arimont-Segura, M.; Meyrath, M.; Simon, I.A.; Bebelman, J.P.; Laan, D.; Custers, H.G.J.; Janssen, E.; Versteegh, K.L.; Buzink, M.C.M.L.; Nesheva, D.N.; Bosma, R.; de Esch, I.J.P.; Vischer, H.F.; Wijtmans, M.; Szpakowska, M.; Chevigné, A.; Hoffmann, C.; de Graaf, C.; Zarzycka, B.A.; Windhorst, A.D.; Smit, M.J.; Leurs, R.
   journal: Mol. Pharmacol., 2024, 105, 4, 301–312.
   url: https://doi.org/10.1124/molpharm.123.000835
   type: article
@@ -62,7 +63,7 @@
 
 - year: 2022
   title: GPCRs Steer Gi and Gs Selectivity via TM5–TM6 Switches as Revealed by Structures of Serotonin Receptors
-  authors: Huang, S.*; Xu, P.*; Shen, D.-D.*; Simon, I.A.*; Mao, C.; Tan, Y.; Zhang, H.; Harpsøe, K.; Li, H.; Zhang, Y.; et al.
+  authors: Huang, S.*; Xu, P.*; Shen, D.-D.*; Simon, I.A.*; Mao, C.; Tan, Y.; Zhang, H.; Harpsøe, K.; Li, H.; Zhang, Y.; Zhou, X.E.; Melcher, K.; Gloriam, D.E.; Xu, H.E.; Zhang, Y.; Ye, R.D.
   journal: Molecular Cell, 2022, 82, 2681–2695.
   url: https://doi.org/10.1016/j.molcel.2022.05.031
   type: article
@@ -70,7 +71,7 @@
 
 - year: 2021
   title: Structural Insights into the Lipid and Ligand Regulation of Serotonin Receptors
-  authors: Xu, P.; Huang, S.; Zhang, H.; Mao, C.; Zhou, X.E.; Cheng, X.; Simon, I.A.; Shen, D.-D.; et al.
+  authors: Xu, P.; Huang, S.; Zhang, H.; Mao, C.; Zhou, X.E.; Cheng, X.; Simon, I.A.; Shen, D.-D.; Hou, P.; He, X.; Ye, R.D.; Melcher, K.; Zhang, Y.; Gloriam, D.E.; Xu, H.E.
   journal: Nature, 2021, 592, 469–473.
   url: https://doi.org/10.1038/s41586-021-03376-8
   type: article
@@ -95,3 +96,4 @@
   journal: ChemRxiv, 2025, preprint.
   url: https://doi.org/10.26434/chemrxiv-2025-s9rhl
   type: preprint
+  note: 'Published in J. Med. Chem. (2026).'

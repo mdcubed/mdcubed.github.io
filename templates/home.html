@@ -17,7 +17,7 @@
     {% set base = "assets/" ~ movie.name ~ "/" ~ movie.name %}
     <figure class="pocket" data-pocket>
       <div class="pocket-stage">
-        <video class="pocket-video" muted loop playsinline preload="auto" width="1000" height="750"
+        <video class="pocket-video" autoplay muted loop playsinline preload="auto" width="1000" height="750"
                poster="{{ base }}-light.webp?v={{ movie.version }}" aria-label="{{ movie.alt }}"
                data-base="{{ base }}" data-version="{{ movie.version }}">
           <source src="{{ base }}-light.webm?v={{ movie.version }}" type="video/webm">
@@ -64,13 +64,18 @@
     <div class="tool-cards">
       {% for tool in page.tools %}
       <a class="card tool-card" href="{{ tool.url }}">
-        {% include "icons/" ~ tool.icon ~ ".svg" %}
-        <div>
-          <h3>{{ tool.name }}</h3>
-          {% if tool.tagline %}<p class="tool-tagline">{{ tool.tagline }}</p>{% endif %}
-          <p>{{ tool.summary }}</p>
-          <span class="tool-source">{{ tool.link_label or "View on GitHub" }} <span aria-hidden="true">↗</span></span>
+        <div class="tool-visual">
+          {% if tool.visual_light and tool.visual_dark %}
+          <img class="only-light" src="assets/tools/{{ tool.visual_light }}" alt="{{ tool.visual_alt }}" loading="lazy">
+          <img class="only-dark" src="assets/tools/{{ tool.visual_dark }}" alt="{{ tool.visual_alt }}" loading="lazy">
+          {% elif tool.visual %}
+          <img src="assets/tools/{{ tool.visual }}" alt="{{ tool.visual_alt }}" loading="lazy">
+          {% endif %}
         </div>
+        <h3>{{ tool.name }}</h3>
+        {% if tool.tagline %}<p class="tool-tagline">{{ tool.tagline }}</p>{% endif %}
+        <p class="tool-summary">{{ tool.summary }}</p>
+        <span class="tool-source">{{ tool.link_label or "View on GitHub" }} <span aria-hidden="true">↗</span></span>
       </a>
       {% endfor %}
     </div>
@@ -89,12 +94,22 @@
     <div class="cards">
       {% for theme in themes %}
       <a class="card theme-card" href="research.html#{{ theme.slug }}">
-        <div class="card-top">
-          <span class="card-number">{{ '%02d' % loop.index }}</span>
-          {% include "illustrations/" ~ theme.slug ~ ".svg" ignore missing %}
+        {% if theme.sim %}
+        <div class="sim-stage sim-stage-card">
+          <canvas class="sim-canvas" data-sim="{{ theme.sim }}" aria-hidden="true"></canvas>
         </div>
+        {% endif %}
+        <span class="card-number card-number-sm">{{ '%02d' % loop.index }}</span>
         <h3>{{ theme.title }}</h3>
         <p>{{ theme.summary }}</p>
+        {% if theme.tags %}
+        <ul class="tag-row" aria-label="Key methods">
+          {% for tag in theme.tags[:3] %}
+          <li class="method-tag">{{ tag }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <span class="card-more">Explore line <span class="arrow-x" aria-hidden="true">→</span></span>
       </a>
       {% endfor %}
     </div>

@@ -2,6 +2,7 @@
 title: Join
 label: Connect with MD³
 heading: Join the group
+decor: receptor
 lead: Interested in our research? We welcome conversations with students, researchers, and potential collaborators.
 ---
 

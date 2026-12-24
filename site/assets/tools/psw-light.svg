@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="15.3 -0.5 145.4 89.0" width="150" height="90" role="img" aria-label="trans-Azobenzene">
+  <g fill="none" stroke="#0B1A33" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M59.42,38.50 L40.37,49.50 L21.32,38.50 L21.32,16.50 L40.37,5.50 L59.42,16.50 Z"/>
+    <line x1="54.85" y1="36.75" x2="41.14" y2="44.67"/>
+    <line x1="25.12" y1="35.42" x2="25.12" y2="19.58"/>
+    <line x1="41.14" y1="10.33" x2="54.85" y2="18.25"/>
+    <path d="M116.58,49.50 L135.63,38.50 L154.68,49.50 L154.68,71.50 L135.63,82.50 L116.58,71.50 Z"/>
+    <line x1="121.15" y1="51.25" x2="134.86" y2="43.33"/>
+    <line x1="150.88" y1="52.58" x2="150.88" y2="68.42"/>
+    <line x1="134.86" y1="77.67" x2="121.15" y2="69.75"/>
+    <line x1="59.42" y1="38.50" x2="72.76" y2="46.20"/>
+    <line x1="103.24" y1="41.80" x2="116.58" y2="49.50"/>
+  </g>
+  <g fill="none" stroke="#1F4478" stroke-width="1.9" stroke-linecap="round">
+    <line x1="84.79" y1="48.05" x2="93.11" y2="43.25"/>
+    <line x1="82.89" y1="44.75" x2="91.21" y2="39.95"/>
+  </g>
+  <g fill="#1F4478" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle">
+    <text x="78.47" y="53.30">N</text>
+    <text x="97.53" y="42.30">N</text>
+  </g>
+</svg>

@@ -12,7 +12,7 @@
     </div>
     {% endfor %}
   </div>
-  <p class="source">{{ metrics.source }}, {{ metrics.as_of }}. <a href="{{ metrics.url }}">Current figures on {{ metrics.source }}</a></p>
+  <p class="source">{{ metrics.source }}, {{ metrics.as_of }}. <a href="{{ metrics.url }}">Current figures on {{ metrics.source }}</a>{% if metrics.orcid %} · <a href="{{ metrics.orcid }}">ORCID</a>{% endif %}{% if metrics.wos %} · <a href="{{ metrics.wos }}">Web of Science</a>{% endif %}</p>
 </section>
 {% endif %}
 
@@ -33,4 +33,17 @@
 </section>
 {% endif %}
 {% endfor %}
+
+{% if page.resources %}
+<section class="pub-section" aria-labelledby="resources-title">
+  <h2 id="resources-title">Open-source software and public datasets</h2>
+  <div class="prose">
+    <ul>
+      {% for item in page.resources %}
+      <li><strong><a href="{{ item.url }}">{{ item.name }}</a></strong> — {{ item.description }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

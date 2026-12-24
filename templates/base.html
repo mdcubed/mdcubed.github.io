@@ -15,12 +15,11 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
-    /* Lets the stylesheet hide content that the script will animate in;
-       if the script never runs, everything is shown after 2.5 s. */
+    /* Lets the stylesheet run quick scroll entrances; failsafe shows everything after 2 s. */
     document.documentElement.classList.add('js');
     setTimeout(function () {
       if (!window.md3Ready) document.documentElement.classList.remove('js');
-    }, 2500);
+    }, 2000);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -62,13 +61,20 @@
     {% block main %}
     <section class="page-head band-{{ 'b' if current in ['people', 'news', 'contact'] else 'a' }}">
       <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
-      <div class="container{% if page.image %} page-head-split{% endif %}">
+      <div class="container{% if page.image or page.decor %} page-head-split{% endif %}">
         <div>
           <p class="eyebrow">{{ page.label or page.title }}</p>
           <h1>{{ page.heading or page.title }}</h1>
           {% if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
         </div>
-        {% block head_aside %}{% endblock %}
+        {% if page.image %}
+        <figure class="head-figure{% if page.image_round %} head-figure-round{% endif %}">
+          <img src="assets/{{ page.image }}" alt="{{ page.image_alt }}">
+          {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+        </figure>
+        {% elif page.decor %}
+        <div class="head-decor">{% include "decor/" ~ page.decor ~ ".svg" %}</div>
+        {% endif %}
       </div>
     </section>
     <div class="container page-body">

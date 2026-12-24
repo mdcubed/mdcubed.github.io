@@ -4,11 +4,13 @@ role: Principal Investigator
 order: 1
 photo: icaro-simon.jpg
 theme: mechanism-to-prediction
+orcid: https://orcid.org/0000-0003-4550-4248
+scholar: https://scholar.google.com/citations?user=JEFvgY4AAAAJ
 github: https://github.com/IcaroSimon
 ---
 
-Icaro is a computational pharmacologist with a PhD in Pharmaceutical Sciences from the University of Copenhagen and an MSc in Chemistry from UFRGS, Brazil. His experience spans an industrial PhD at SARomics Biostructures and postdoctoral research at Vrije Universiteit Amsterdam and the University of Copenhagen. He combines receptor pharmacology, molecular simulations, free-energy calculations, and open-source tool development.
+Icaro is a computational pharmacologist with an MSc in Chemistry from UFRGS, Brazil, and a PhD from the University of Copenhagen, carried out in industry at SARomics Biostructures. A postdoc at Vrije Universiteit Amsterdam followed before the start of MD³.
 
 ## From molecular mechanisms to predictive drug design
 
-My research asks how ligands, genetic variants, and receptor isoforms reshape molecular dynamics and signaling. I combine structure-based design, molecular dynamics, free-energy methods, and interpretable machine learning to study selectivity and signaling bias. My research program connects precision GPCR pharmacology with light-controlled ligands and allosteric modulation of GPCRs and neurotrophin receptors, aiming to translate mechanistic insight into practical design principles.
+I use molecular simulations and free-energy methods to understand selectivity, signaling bias, and the effects of genetic variants, and to guide ligand design.

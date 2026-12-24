@@ -1,0 +1,25 @@
+<svg class="decor" viewBox="0 0 280 240" aria-hidden="true" focusable="false">
+<circle class="d-head" cx="8.0" cy="108.0" r="5"/><path class="d-tail" d="M6.0 113.0q-3 8.5 0 17.0t0 17.0M10.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="8.0" cy="186.0" r="5"/><path class="d-tail" d="M6.0 181.0q-3 -8.5 0 -17.0t0 -17.0M10.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="21.0" cy="108.0" r="5"/><path class="d-tail" d="M19.0 113.0q-3 8.5 0 17.0t0 17.0M23.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="21.0" cy="186.0" r="5"/><path class="d-tail" d="M19.0 181.0q-3 -8.5 0 -17.0t0 -17.0M23.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="34.0" cy="108.0" r="5"/><path class="d-tail" d="M32.0 113.0q-3 8.5 0 17.0t0 17.0M36.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="34.0" cy="186.0" r="5"/><path class="d-tail" d="M32.0 181.0q-3 -8.5 0 -17.0t0 -17.0M36.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="47.0" cy="108.0" r="5"/><path class="d-tail" d="M45.0 113.0q-3 8.5 0 17.0t0 17.0M49.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="47.0" cy="186.0" r="5"/><path class="d-tail" d="M45.0 181.0q-3 -8.5 0 -17.0t0 -17.0M49.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="60.0" cy="108.0" r="5"/><path class="d-tail" d="M58.0 113.0q-3 8.5 0 17.0t0 17.0M62.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="60.0" cy="186.0" r="5"/><path class="d-tail" d="M58.0 181.0q-3 -8.5 0 -17.0t0 -17.0M62.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="73.0" cy="108.0" r="5"/><path class="d-tail" d="M71.0 113.0q-3 8.5 0 17.0t0 17.0M75.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="73.0" cy="186.0" r="5"/><path class="d-tail" d="M71.0 181.0q-3 -8.5 0 -17.0t0 -17.0M75.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="86.0" cy="108.0" r="5"/><path class="d-tail" d="M84.0 113.0q-3 8.5 0 17.0t0 17.0M88.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="86.0" cy="186.0" r="5"/><path class="d-tail" d="M84.0 181.0q-3 -8.5 0 -17.0t0 -17.0M88.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="192.0" cy="108.0" r="5"/><path class="d-tail" d="M190.0 113.0q-3 8.5 0 17.0t0 17.0M194.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="192.0" cy="186.0" r="5"/><path class="d-tail" d="M190.0 181.0q-3 -8.5 0 -17.0t0 -17.0M194.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="205.0" cy="108.0" r="5"/><path class="d-tail" d="M203.0 113.0q-3 8.5 0 17.0t0 17.0M207.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="205.0" cy="186.0" r="5"/><path class="d-tail" d="M203.0 181.0q-3 -8.5 0 -17.0t0 -17.0M207.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="218.0" cy="108.0" r="5"/><path class="d-tail" d="M216.0 113.0q-3 8.5 0 17.0t0 17.0M220.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="218.0" cy="186.0" r="5"/><path class="d-tail" d="M216.0 181.0q-3 -8.5 0 -17.0t0 -17.0M220.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="231.0" cy="108.0" r="5"/><path class="d-tail" d="M229.0 113.0q-3 8.5 0 17.0t0 17.0M233.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="231.0" cy="186.0" r="5"/><path class="d-tail" d="M229.0 181.0q-3 -8.5 0 -17.0t0 -17.0M233.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="244.0" cy="108.0" r="5"/><path class="d-tail" d="M242.0 113.0q-3 8.5 0 17.0t0 17.0M246.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="244.0" cy="186.0" r="5"/><path class="d-tail" d="M242.0 181.0q-3 -8.5 0 -17.0t0 -17.0M246.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="257.0" cy="108.0" r="5"/><path class="d-tail" d="M255.0 113.0q-3 8.5 0 17.0t0 17.0M259.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="257.0" cy="186.0" r="5"/><path class="d-tail" d="M255.0 181.0q-3 -8.5 0 -17.0t0 -17.0M259.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<circle class="d-head" cx="270.0" cy="108.0" r="5"/><path class="d-tail" d="M268.0 113.0q-3 8.5 0 17.0t0 17.0M272.0 113.0q3 8.5 0 17.0t0 17.0"/><circle class="d-head" cx="270.0" cy="186.0" r="5"/><path class="d-tail" d="M268.0 181.0q-3 -8.5 0 -17.0t0 -17.0M272.0 181.0q3 -8.5 0 -17.0t0 -17.0"/>
+<rect class="d-helix" x="95" y="94" width="11" height="104" rx="5.5"/>
+<rect class="d-helix" x="108" y="86" width="11" height="110" rx="5.5"/>
+<rect class="d-helix" x="121" y="98" width="11" height="98" rx="5.5"/>
+<rect class="d-helix" x="134" y="90" width="11" height="106" rx="5.5"/>
+<rect class="d-helix" x="147" y="102" width="11" height="94" rx="5.5"/>
+<rect class="d-helix" x="160" y="88" width="11" height="110" rx="5.5"/>
+<rect class="d-helix" x="173" y="96" width="11" height="100" rx="5.5"/>
+<path class="d-line" d="M100.5 198Q107.0 212 113.5 196M113.5 86Q120.0 72 126.5 98M126.5 196Q133.0 210 139.5 196M139.5 90Q146.0 76 152.5 102M152.5 196Q159.0 212 165.5 198M165.5 88Q172.0 74 178.5 96"/>
+<g transform="translate(-12.5 0)"><g class="d-arrive"><path class="d-gold" d="M141 30l11 -6.5l11 6.5v13l-11 6.5l-11 -6.5zM152 49.500v13"/><circle class="d-dot" cx="152" cy="65" r="4"/></g></g>
+</svg>

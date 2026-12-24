@@ -4,23 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | MD³ Group — Computational Pharmacology</title>
-  <meta name="description" content="We combine structure-based drug design, molecular simulations, and free-energy methods to understand molecular mechanisms and guide therapeutic discovery.">
+  <meta name="description" content="We simulate how receptors and ligands move and interact, and use what we learn to guide the design of new molecules.">
   <meta name="theme-color" content="#0B1A33">
   <meta property="og:title" content="Research | MD³ Group — Computational Pharmacology">
   <meta property="og:site_name" content="MD³ Group — Computational Pharmacology">
-  <meta property="og:description" content="We combine structure-based drug design, molecular simulations, and free-energy methods to understand molecular mechanisms and guide therapeutic discovery.">
+  <meta property="og:description" content="We simulate how receptors and ligands move and interact, and use what we learn to guide the design of new molecules.">
   <script>
     /* Light is the default (data-theme on <html>); a visitor who picked the dark theme keeps it.
        To make dark the default instead, swap 'light' and 'dark' here and on the <html> tag. */
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
-    /* Lets the stylesheet hide content that the script will animate in;
-       if the script never runs, everything is shown after 2.5 s. */
+    /* Lets the stylesheet run quick scroll entrances; failsafe shows everything after 2 s. */
     document.documentElement.classList.add('js');
     setTimeout(function () {
       if (!window.md3Ready) document.documentElement.classList.remove('js');
-    }, 2500);
+    }, 2000);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -30,8 +29,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
-  <script defer src="assets/main.js?v=12ba557f"></script>
+  <link rel="stylesheet" href="assets/style.css?v=7747a1b1">
+  <script defer src="assets/main.js?v=7747a1b1"></script>
 </head>
 <body class="page-research">
   <a class="skip" href="#main">Skip to content</a>
@@ -68,10 +67,10 @@
         <div>
           <p class="eyebrow">Our science</p>
           <h1>From molecular mechanisms to therapeutic discovery</h1>
-<p class="lead">We combine structure-based drug design, molecular simulations, and free-energy methods to understand molecular mechanisms and guide therapeutic discovery.</p>        </div>
-<figure class="head-figure">
-  <img src="assets/receptor.webp" alt="Molecular rendering of a receptor with its transmembrane helices, a bound ligand, and highlighted residues" width="1100" height="1412">
-<figcaption>A molecular perspective on receptor structure and ligand interactions.</figcaption></figure>
+<p class="lead">We simulate how receptors and ligands move and interact, and use what we learn to guide the design of new molecules.</p>        </div>
+        <figure class="head-figure">
+          <img src="assets/receptor.webp" alt="Molecular rendering of a receptor with its transmembrane helices, a bound ligand, and highlighted residues">
+<figcaption>A molecular perspective on receptor structure and ligand interactions.</figcaption>        </figure>
       </div>
     </section>
     <div class="container page-body">
@@ -81,132 +80,128 @@
   <a href="#allosteric-modulation"><span>03</span>Allosteric modulation</a>
   <a href="#free-energy-perturbation"><span>04</span>Free energy perturbation</a>
 </nav>
+
+
 <article class="theme" id="mechanism-to-prediction">
   <div class="theme-aside">
     <div class="theme-number" aria-hidden="true">01</div>
-<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-predict" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
-  <!-- receptor dynamics (time traces) feed a prediction (points on the diagonal) -->
-  <defs><clipPath id="art-traces"><rect x="6" y="16" width="56" height="72" rx="6"/></clipPath></defs>
-  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="6" y="16" width="56" height="72" rx="6" stroke-width="1.5" opacity=".4"/>
-    <g clip-path="url(#art-traces)" stroke-width="2.6">
-      <path class="art-flow art-flow-1" d="M-20 34 q5 -6 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
-      <path class="art-flow art-flow-2 art-hl-line" d="M-20 52 q5 -9 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
-      <path class="art-flow art-flow-3" d="M-20 70 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>
-    </g>
-    <path d="M70 52H88M82 46l6 6-6 6" stroke-width="3"/>
-    <path d="M98 12V88H154" stroke-width="1.5" opacity=".45"/>
-    <path d="M98 88 150 20" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>
-  </g>
-  <g fill="currentColor">
-    <circle class="art-dot" cx="108" cy="79" r="3.8"/>
-    <circle class="art-dot" cx="117" cy="60" r="3.8"/>
-    <circle class="art-dot art-hl" cx="127" cy="47" r="4.6"/>
-    <circle class="art-dot" cx="137" cy="40" r="3.8"/>
-    <circle class="art-dot" cx="146" cy="28" r="3.8"/>
-  </g>
-</svg>  </div>
+  </div>
   <div class="theme-body">
     <h2>Mechanism to prediction</h2>
-    <p class="theme-summary">Connecting receptor dynamics to precision GPCR pharmacology. We combine molecular simulations and interpretable machine learning to investigate ligand selectivity, signaling bias, and the effects of genetic variants and receptor isoforms.</p>
-    <div class="prose"><p>We aim to turn dynamic molecular mechanisms into predictive descriptors of receptor function. Our approach combines membrane-embedded molecular dynamics simulations, free-energy calculations, and machine learning grounded in biophysical features. These features include time-resolved contacts, activation switches, helix motions, hydration, and allosteric communication.</p>
-<p>Our research spans serotonin, dopamine, and histamine receptors, alongside incretin receptors and an orphan receptor. The goal is to connect simulation-derived features with experimental pharmacology and evaluate predictions on previously unseen ligands and variants.</p>
+    <p class="theme-summary">Using receptor dynamics to predict ligand selectivity, signaling bias, and the effects of genetic variants.</p>
+    <figure class="theme-sim">
+      <div class="sim-stage sim-stage-theme">
+        <canvas class="sim-canvas" data-sim="ensemble" aria-hidden="true"></canvas>
+      </div>
+<figcaption>Schematic energy landscape of two receptor states.</figcaption>    </figure>
+    <div class="prose"><p>Ligands with similar affinity can trigger different signaling pathways. We run membrane MD and enhanced-sampling simulations of GPCRs to find the motions, contacts, and water networks behind these differences, and use them to train interpretable machine-learning models. We focus on serotonin, dopamine, and histamine receptors.</p>
 <blockquote>
-<p><strong>Building on published results.</strong> Published work provides a practical foundation for this approach. In a collaborative study, structure–activity analysis and molecular modeling helped identify β-arrestin-biased serotonin 5-HT2A receptor agonists. These experimentally characterized ligands demonstrate how molecular insight can guide the discovery of compounds with distinct signaling profiles, supporting the feasibility of our mechanism-informed design strategy.</p>
-<p><a href="https://doi.org/10.1021/acs.jmedchem.2c00702">Poulie et al., Journal of Medicinal Chemistry (2022)</a></p>
+<p><strong>Published work:</strong> serotonin receptor structures (<a href="https://doi.org/10.1038/s41586-021-03376-8"><em>Nature</em>, 2021</a>), G protein selectivity (<a href="https://doi.org/10.1016/j.molcel.2022.05.031"><em>Mol. Cell</em>, 2022</a>), biased 5-HT<sub>2A</sub> agonists (<a href="https://doi.org/10.1021/acs.jmedchem.2c00702"><em>J. Med. Chem.</em>, 2022</a>), selectivity hotspots (<a href="https://doi.org/10.1016/j.tips.2023.09.012"><em>Trends Pharmacol. Sci.</em>, 2023</a>), and 5-HT<sub>7</sub> inverse agonists (<a href="https://doi.org/10.1021/acschemneuro.4c00667"><em>ACS Chem. Neurosci.</em>, 2025</a>).</p>
 </blockquote></div>
   </div>
 </article>
 <article class="theme" id="photoswitchable-ligand-design">
   <div class="theme-aside">
     <div class="theme-number" aria-hidden="true">02</div>
-<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-switch" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
-  <!-- azobenzene: light switches it from trans to cis -->
-  <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M34 32 47.86 40V56L34 64 20.14 56V40Z"/>
-    <circle cx="34" cy="48" r="8" stroke-width="2.2"/>
-    <path d="M47.86 56 59.98 49 72.1 56M64.4 46.94 71.68 51.14"/>
-    <g class="art-rotor">
-      <path d="M72.1 56 84.22 49M98.08 25 111.94 33V49L98.08 57 84.22 49V33Z"/>
-      <circle cx="98.08" cy="41" r="8" stroke-width="2.2"/>
-    </g>
-  </g>
-  <circle class="art-hl" cx="59.98" cy="49" r="3.4"/>
-  <circle class="art-hl" cx="72.1" cy="56" r="3.4"/>
-  <g class="art-photon">
-    <path class="art-hl-line" d="M64 2q4 4 0 8t0 8 0 8" fill="none" stroke-width="2.6" stroke-linecap="round"/>
-    <path class="art-hl" d="M58.5 27H69.5L64 36Z"/>
-    <text class="art-label" x="74" y="16">hν</text>
-  </g>
-</svg>  </div>
+  </div>
   <div class="theme-body">
     <h2>Photoswitchable ligand design</h2>
-    <p class="theme-summary">Toward predictive design of light-controlled ligands. We aim to combine molecular modeling, machine learning, and free-energy methods in a platform for photoswitchable ligand design.</p>
-    <div class="prose"><p>Photoswitchable ligands change their molecular configuration in response to light, offering a way to control biological activity in space and time. We are developing a computational platform to support their design and prioritization.</p>
-<p>Our approach combines molecular modeling with data-driven predictions to compare photoswitchable candidates and guide experimental studies. The aim is to make light-controlled ligand design more predictive and accessible across biological targets.</p>
+    <p class="theme-summary">Designing ligands whose activity can be switched with light.</p>
+    <figure class="theme-sim">
+      <div class="sim-stage sim-stage-theme">
+        <canvas class="sim-canvas" data-sim="photoswitch" aria-hidden="true"></canvas>
+      </div>
+<figcaption>Schematic azobenzene, switching between trans and cis.</figcaption>    </figure>
+    <div class="prose"><p>Photoswitchable ligands change shape under light, giving reversible control over a receptor. Our open-source <strong>PSW-Designer</strong> finds where a photoswitch can be built into a known ligand and ranks the candidates by docking. We are extending it to predict photochemistry and the difference in binding between the <em>trans</em> and <em>cis</em> forms before synthesis.</p>
 <blockquote>
-<p><strong>Building on published results.</strong> Our published PSW-Designer platform establishes a working foundation for photoswitchable ligand design. This open-source computational platform supports the design and virtual screening of photopharmacological ligands, demonstrating that the core design workflow can be implemented and shared. Building on this result, we aim to extend predictive capabilities and broaden applications to new targets.</p>
-<p><a href="https://doi.org/10.1021/acs.jcim.3c01050">Simon et al., Journal of Chemical Information and Modeling (2023)</a></p>
-</blockquote></div>
+<p><strong>Published work:</strong> PSW-Designer (<a href="https://doi.org/10.1021/acs.jcim.3c01050"><em>J. Chem. Inf. Model.</em>, 2023</a>) and a radiolabeled photoswitchable GPCR antagonist (<a href="https://doi.org/10.1021/jacs.5c07349"><em>J. Am. Chem. Soc.</em>, 2025</a>).</p>
+</blockquote>
+<p><a href="https://hub.knime.com/icarosimon/spaces/PSW-Designer/latest/">PSW-Designer on KNIME Hub</a></p></div>
   </div>
 </article>
 <article class="theme" id="allosteric-modulation">
   <div class="theme-aside">
     <div class="theme-number" aria-hidden="true">03</div>
-<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-allo" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
-  <!-- a receptor with an orthosteric site (top) and an allosteric site (side):
-       the modulator binds, then the ligand -->
-  <path d="M4 38H46M114 38H156M4 82H46M114 82H156" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 5" opacity=".5"/>
-  <path d="M58 24H69A11 11 0 0 0 91 24H102Q114 24 114 36V52L104 62 114 72V84Q114 96 102 96H58Q46 96 46 84V36Q46 24 58 24Z"
-        fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-  <circle class="art-ligand art-hl" cx="80" cy="5" r="9"/>
-  <path class="art-modulator" d="M134 62 144 52.5V71.5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-  <path class="art-signal" d="M64 104q16 8 32 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-</svg>  </div>
+  </div>
   <div class="theme-body">
     <h2>Allosteric modulation</h2>
-    <p class="theme-summary">Exploring positive and negative allosteric modulators (PAMs and NAMs) of GPCRs and neurotrophin receptors to guide selective control of cellular signaling.</p>
-    <div class="prose"><p>We investigate how positive and negative allosteric modulators (PAMs and NAMs) can enhance or reduce receptor responses. Our interests span G protein-coupled receptors (GPCRs) and neurotrophin receptors, with a focus on understanding selectivity and the modulation of neuronal signaling.</p>
-<p>By combining molecular modeling and simulations with experimental collaborations, we aim to understand modulator action and guide the discovery of new compounds. This work explores opportunities to regulate neurotrophin signaling and neuronal plasticity, with potential relevance to brain disorders.</p></div>
+    <p class="theme-summary">Finding hidden pockets that open as receptors move, and designing modulators that bind there.</p>
+    <figure class="theme-sim">
+      <div class="sim-stage sim-stage-theme">
+        <canvas class="sim-canvas" data-sim="pocket" aria-hidden="true"></canvas>
+      </div>
+<figcaption>Schematic receptor seen from above, with a pocket that opens.</figcaption>    </figure>
+    <div class="prose"><p>Some binding pockets open and close as the receptor moves, so a single structure can miss them. We use MD simulations to study these pockets in GPCRs and neurotrophin receptors, and work with experimental groups to test positive and negative allosteric modulators (PAMs and NAMs).</p>
+<blockquote>
+<p><strong>Published work:</strong> a druggable tunnel in the 5-HT<sub>2A</sub> receptor (<a href="https://doi.org/10.1021/acs.jmedchem.6c01973"><em>J. Med. Chem.</em>, 2026</a>) and ACKR3 agonist binding (<a href="https://doi.org/10.1124/molpharm.123.000835"><em>Mol. Pharmacol.</em>, 2024</a>). Our GLP-1 receptor pocket project won the <a href="news.html">2026 Pharma Innovation Challenge Award</a>.</p>
+</blockquote></div>
+    <figure class="theme-figure">
+      <img src="assets/research/tunnel-5ht2a.webp" alt="Molecular rendering of the 5-HT2A receptor hydrophobic tunnel occupied by 4-substituted phenethylamines" loading="lazy">
+<figcaption>Phenethylamines in the 5-HT2A receptor tunnel (Simon et al., J. Med. Chem., 2026).</figcaption>    </figure>
   </div>
 </article>
 <article class="theme" id="free-energy-perturbation">
   <div class="theme-aside">
     <div class="theme-number" aria-hidden="true">04</div>
-<svg xmlns="http://www.w3.org/2000/svg" class="theme-art art-fep" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
-  <!-- overlapping λ windows; as λ goes from 0 to 1 a substituent grows on the ring -->
-  <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 92H154" stroke-width="1.5" opacity=".45"/>
-    <g stroke-width="2.2" opacity=".8">
-    <path class="art-trace" pathLength="1" d="M-4 92C10 92 12 54 20 54S30 92 44 92"/>
-    <path class="art-trace" pathLength="1" d="M18 92C32 92 34 54 42 54S52 92 66 92"/>
-    <path class="art-trace" pathLength="1" d="M40 92C54 92 56 54 64 54S74 92 88 92"/>
-    <path class="art-trace" pathLength="1" d="M62 92C76 92 78 54 86 54S96 92 110 92"/>
-    <path class="art-trace" pathLength="1" d="M84 92C98 92 100 54 108 54S118 92 132 92"/>
-    <path class="art-trace" pathLength="1" d="M106 92C120 92 122 54 130 54S140 92 154 92"/>
-    </g>
-    <path d="M62 13 71.53 18.5V29.5L62 35 52.47 29.5V18.5Z" stroke-width="3"/>
-    <circle cx="62" cy="24" r="5" stroke-width="2"/>
-    <path d="M71.53 18.5 81 13" stroke-width="3"/>
-  </g>
-  <circle class="art-grow art-hl" cx="87" cy="9.5" r="6.5"/>
-  <circle class="art-slide art-hl" cx="20" cy="92" r="4.5"/>
-  <text class="art-label" x="148" y="104">λ</text>
-</svg>  </div>
+  </div>
   <div class="theme-body">
     <h2>Free energy perturbation</h2>
-    <p class="theme-summary">Making binding free energy calculations accessible, efficient and accurate. We develop Q-FEP, an open-source suite for relative and absolute binding free energies and protein mutation scans that runs on standard CPU clusters.</p>
-    <div class="prose"><p>Free energy perturbation (FEP) calculates how a change to a molecule, such as a new substituent on a ligand or a mutation in the protein, shifts binding or stability. The system is transformed alchemically, in small λ steps, from one state into the other, and the free energy difference is collected along the way.</p>
-<p>We develop <strong>Q-FEP</strong>, the University of Copenhagen version of the Q engine and its published, benchmarked protocols. QligFEP computes relative binding free energies (ΔΔG) across ligand series, QresFEP the effect of point mutations on folding stability or ligand binding, and Q-ABFE absolute binding free energies. Only the binding site and a sphere of water are simulated, so each λ window runs on a single CPU core. A browser-based GUI sets up runs and shows the results, and every step can be reproduced from the command line.</p>
-<p>These calculations connect our mechanistic work to prediction: they test binding hypotheses from simulations, rank compounds before synthesis, and estimate how receptor variants change ligand binding.</p>
-<p><a href="https://mdcubed.github.io/Q/">Q-FEP documentation and tutorials</a> · <a href="https://github.com/mdcubed/Q">Code on GitHub</a></p></div>
+    <p class="theme-summary">Developing Q-FEP, open-source software for binding free energies on standard CPU clusters.</p>
+    <figure class="theme-sim">
+      <div class="sim-stage sim-stage-theme">
+        <canvas class="sim-canvas" data-sim="fep" aria-hidden="true"></canvas>
+      </div>
+<figcaption>Schematic of the overlapping simulation windows that connect two states.</figcaption>    </figure>
+    <div class="prose"><p>Free energy perturbation calculates how a change to a ligand or protein shifts binding. <strong>Q-FEP</strong> covers relative binding free energies (QligFEP), point mutations (QresFEP), and absolute binding free energies (Q-ABFE), with a browser GUI. It simulates only the binding site and a sphere of water, so each λ window runs on a single CPU core.</p>
+<p>Next, we are combining Q-FEP with τ-RAMD simulations to study how long ligands stay bound as well as how strongly.</p>
+<p><a href="https://mdcubed.github.io/Q/">Q-FEP documentation</a> · <a href="https://github.com/mdcubed/Q">GitHub</a></p></div>
+    <figure class="theme-figure theme-figure-framed">
+      <img src="assets/research/qfep-gui.webp" alt="Q-FEP browser interface showing a ligand perturbation network map and ΔΔG correlation plots" loading="lazy">
+<figcaption>Q-FEP browser interface with the TYK2 benchmark.</figcaption>    </figure>
   </div>
 </article>
+
+
+
 <div class="theme theme-closing">
   <div></div>
-  <div class="prose"><h2>Open science and training</h2>
-<p>Our research program emphasizes reproducible simulation and machine-learning workflows, open tools, and close collaboration with experimental researchers. We train students to formulate mechanistic questions, build reusable research infrastructure, and communicate across disciplines.</p>
-<p>Our training and education activities connect with the <a href="https://cpdse.dk/">Center for Pharmaceutical Data Science Education (CPDSE)</a>.</p>
+  <div class="prose"><h2>Teaching &amp; workshops</h2>
+<p>With <a href="https://cpdse.dk/">CPDSE</a>, we teach pharmaceutical data science, AI-driven drug design, and molecular visualization, and we organized a hands-on FEP workshop in 2024.</p>
+<h2>Collaborations</h2>
+<table>
+<thead>
+<tr>
+<th>Country</th>
+<th>Partners</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Denmark</td>
+<td>University of Copenhagen · Neurobiology Research Unit · Aarhus University</td>
+</tr>
+<tr>
+<td>Netherlands</td>
+<td>Vrije Universiteit Amsterdam · University of Groningen</td>
+</tr>
+<tr>
+<td>Belgium</td>
+<td>Ghent University</td>
+</tr>
+<tr>
+<td>Spain &amp; Switzerland</td>
+<td>Universitat Pompeu Fabra · EPFL</td>
+</tr>
+<tr>
+<td>USA</td>
+<td>University of Rochester</td>
+</tr>
+<tr>
+<td>Germany &amp; Sweden</td>
+<td>Heinrich Heine University Düsseldorf · SARomics Biostructures AB</td>
+</tr>
+</tbody>
+</table>
 <p><a href="https://github.com/mdcubed">Explore our GitHub</a></p></div>
 </div>
     </div>

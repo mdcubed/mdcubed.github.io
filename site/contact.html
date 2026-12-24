@@ -15,12 +15,11 @@
     try {
       document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     } catch (e) {}
-    /* Lets the stylesheet hide content that the script will animate in;
-       if the script never runs, everything is shown after 2.5 s. */
+    /* Lets the stylesheet run quick scroll entrances; failsafe shows everything after 2 s. */
     document.documentElement.classList.add('js');
     setTimeout(function () {
       if (!window.md3Ready) document.documentElement.classList.remove('js');
-    }, 2500);
+    }, 2000);
   </script>
   <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "ResearchOrganization",
@@ -30,8 +29,8 @@
      "parentOrganization": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen", "url": "https://www.ku.dk/en"}}
   </script>
   <link rel="icon" type="image/svg+xml" href="assets/logo/md3-mark-solid.svg">
-  <link rel="stylesheet" href="assets/style.css?v=12ba557f">
-  <script defer src="assets/main.js?v=12ba557f"></script>
+  <link rel="stylesheet" href="assets/style.css?v=7747a1b1">
+  <script defer src="assets/main.js?v=7747a1b1"></script>
 </head>
 <body class="page-contact">
   <a class="skip" href="#main">Skip to content</a>
@@ -64,11 +63,21 @@
   <main id="main">
     <section class="page-head band-b">
       <canvas class="particles" data-particles="sparse" aria-hidden="true"></canvas>
-      <div class="container">
+      <div class="container page-head-split">
         <div>
           <p class="eyebrow">Get in touch</p>
           <h1>Contact</h1>
         </div>
+        <div class="head-decor"><svg class="decor" viewBox="0 0 280 240" aria-hidden="true" focusable="false">
+<path class="d-pocket" d="M30 20C-8 90 4 200 70 226C140 252 250 236 268 160C282 100 262 40 226 14"/>
+<path class="d-dash" d="M42 58L96 100"/><circle class="d-head" cx="42" cy="58" r="9"/>
+<path class="d-dash" d="M228 48L176 92"/><circle class="d-head" cx="228" cy="48" r="9"/>
+<path class="d-dash" d="M244 176L186 140"/><circle class="d-head" cx="244" cy="176" r="9"/>
+<path class="d-dash" d="M60 190L106 146"/><circle class="d-head" cx="60" cy="190" r="9"/>
+<g class="d-float">
+<path class="d-gold" d="M144.5 135.0L122.0 148.0L99.5 135.0L99.5 109.0L122.0 96.0L144.5 109.0zM189.5 135.0L167.0 148.0L144.5 135.0L144.5 109.0L167.0 96.0L189.5 109.0z"/><circle class="d-dot" cx="99.500" cy="109" r="5"/><circle class="d-dot" cx="167" cy="96" r="5"/><circle class="d-dot" cx="189.500" cy="135" r="5"/><circle class="d-dot" cx="99.500" cy="135" r="5"/>
+</g>
+</svg></div>
       </div>
     </section>
     <div class="container page-body">
@@ -80,8 +89,14 @@ Denmark</p>
 <h2>Email</h2>
 <p>Group: <a href="mailto:mdcubed.ucph@gmail.com">mdcubed.ucph@gmail.com</a><br />
 Icaro A. Simon (PI): <a href="mailto:icaro.a.simon@gmail.com">icaro.a.simon@gmail.com</a></p>
-<h2>Code and resources</h2>
-<p><a href="https://github.com/mdcubed">github.com/mdcubed</a></p></div>
+<h2>Academic profiles</h2>
+<ul>
+<li><strong>GitHub:</strong> <a href="https://github.com/mdcubed">github.com/mdcubed</a> · <a href="https://github.com/IcaroSimon">github.com/IcaroSimon</a></li>
+<li><strong>ORCID:</strong> <a href="https://orcid.org/0000-0003-4550-4248">0000-0003-4550-4248</a></li>
+<li><strong>Google Scholar:</strong> <a href="https://scholar.google.com/citations?user=JEFvgY4AAAAJ">Icaro A. Simon</a></li>
+<li><strong>Web of Science:</strong> <a href="https://www.webofscience.com/wos/author/record/OBO-7277-2025">ResearcherID OBO-7277-2025</a></li>
+<li><strong>KNIME Hub:</strong> <a href="https://hub.knime.com/icarosimon/spaces/PSW-Designer/latest/">PSW-Designer</a></li>
+</ul></div>
     </div>
   </main>
 
