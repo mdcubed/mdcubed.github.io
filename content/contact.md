@@ -15,7 +15,7 @@ Denmark
 ## Email
 
 Group: [mdcubed.ucph@gmail.com](mailto:mdcubed.ucph@gmail.com)  
-Icaro A. Simon (PI): [icaro.a.simon@gmail.com](mailto:icaro.a.simon@gmail.com)
+Icaro A. Simon (PI): [icaro.simon@sund.ku.dk](mailto:icaro.simon@sund.ku.dk)
 
 ## Academic profiles
 
